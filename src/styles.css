@@ -108,3 +108,18 @@ a,button{transition:color .18s ease,background-color .18s ease,border-color .18s
  a{color:#111!important;text-decoration:underline}
  .waiver-agreement,.waiver-form,.guardian-fields{break-inside:avoid}
 }
+
+
+/* Center the Code of Conduct and Waiver pages while keeping long text easy to read. */
+.information-page:has(.conduct-list)>.eyebrow,
+.information-page:has(.conduct-list)>h1,
+.information-page:has(.conduct-list)>.page-intro,
+.information-page:has(.waiver-form)>.eyebrow,
+.information-page:has(.waiver-form)>h1,
+.information-page:has(.waiver-form)>.page-intro{margin-left:auto;margin-right:auto;text-align:center}
+.information-page:has(.conduct-list) .conduct-list{margin-left:auto;margin-right:auto;text-align:left}
+.information-page:has(.waiver-form) .waiver-notice,
+.information-page:has(.waiver-form) .waiver-agreement,
+.information-page:has(.waiver-form) .waiver-form{margin-left:auto;margin-right:auto}
+.information-page:has(.waiver-form) .waiver-agreement h2,
+.information-page:has(.waiver-form) .waiver-form>h2{text-align:center}

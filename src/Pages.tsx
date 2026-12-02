@@ -82,7 +82,6 @@ function Waiver(){
    <p className="waiver-privacy">This is a print form, not an online submission. The website does not transmit or save the details you enter here.</p>
    <button className="button waiver-print" type="submit">Print or save as PDF</button>
   </form>
-  <p className="waiver-review">This is a practical draft for Pondview. Have a Philippine lawyer review it before relying on it as a legal waiver.</p>
   <p><a className="text-link" href="/code-of-conduct/">Read Pondview’s Code of Conduct</a></p>
  </>;
 }
