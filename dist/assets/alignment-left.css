@@ -1,0 +1,13 @@
+/* Keep the Code of Conduct and Waiver content left-aligned. */
+.information-page:has(.conduct-list)>.eyebrow,
+.information-page:has(.conduct-list)>h1,
+.information-page:has(.conduct-list)>.page-intro,
+.information-page:has(.waiver-form)>.eyebrow,
+.information-page:has(.waiver-form)>h1,
+.information-page:has(.waiver-form)>.page-intro{margin-left:0;margin-right:auto;text-align:left}
+.information-page:has(.conduct-list) .conduct-list{margin-left:0;margin-right:auto;text-align:left}
+.information-page:has(.waiver-form) .waiver-notice,
+.information-page:has(.waiver-form) .waiver-agreement,
+.information-page:has(.waiver-form) .waiver-form{margin-left:0;margin-right:auto}
+.information-page:has(.waiver-form) .waiver-agreement h2,
+.information-page:has(.waiver-form) .waiver-form>h2{text-align:left}
