@@ -1,0 +1,6 @@
+Cloudflare Pages setup (preview first)
+1. Create a D1 database. Run migrations/0001_waivers.sql in its Console.
+2. Pages project Settings > Bindings: add D1 binding WAIVERS. Add CHECKIN_PASSWORD as a secret (long random ASCII password). Use separate preview and production databases/secrets. Redeploy after binding. Keep build output dist and Functions at the repository root.
+3. Preview /waiver/: sign as an adult and a guardian using fictitious names. Copy the receipt. At /api/checkin sign in as staff. Locate the receipt and confirm after checking identity in person. Search by the same email or phone on return; match participant, confirmed status and current agreement version. A shared family email alone does not identify a player. Sign anew after a version change. If a code is lost, check identity and arrange a fresh signing. Use trusted staff devices only.
+4. Before launch confirm the operator name, retention period and local rules with the operator and Philippine counsel. Set up access restrictions, rate limiting, backups and a deletion schedule for records no longer needed. Provide copies or corrections through support@pondviewpb.com after verifying the requester.
+5. For future wording changes edit waiver/build.py, bump version, regenerate with python waiver/build.py and commit the HTML and JSON together. Keep historical signed snapshots intact.

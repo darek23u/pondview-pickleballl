@@ -1,0 +1,22 @@
+/* Participant waiver page and print-ready agreement. */
+.waiver-notice{max-width:900px;margin:38px 0;padding:22px 26px;border-left:2px solid var(--gold);background:#1a2017;color:var(--soft)}
+.waiver-notice strong{display:block;color:var(--gold);margin-bottom:7px}
+.waiver-notice p{margin:0}
+.waiver-agreement,.waiver-form{max-width:900px}
+.waiver-agreement{padding:30px 34px;margin:38px 0 45px;border:1px solid var(--border);background:#171b16}
+.waiver-agreement h2,.waiver-form h2{font-size:30px;margin:0 0 22px}
+.waiver-agreement h3{font:600 17px Arial,sans-serif;color:var(--gold);margin:23px 0 7px}
+.waiver-agreement p{color:var(--soft);font-size:15px;margin:0}
+.waiver-form{padding:32px 34px;border-top:2px solid var(--gold);background:#191e17}
+.waiver-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.waiver-form label{display:block;color:var(--foreground);font-size:14px}
+.waiver-form input:not([type=checkbox]),.waiver-form select{display:block;width:100%;min-height:48px;margin-top:7px;padding:11px 12px;border:1px solid #556047;border-radius:2px;background:#111510;color:var(--foreground);font:inherit}
+.waiver-form input[type=date]{color-scheme:dark}
+.waiver-form .guardian-fields{margin-top:34px;padding-top:28px;border-top:1px solid var(--border)}
+.waiver-form .waiver-check{display:flex;align-items:flex-start;gap:12px;margin:28px 0;font-size:14px;color:var(--soft)}
+.waiver-form .waiver-check input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--gold)}
+.waiver-form .agreement-check{padding-top:22px;border-top:1px solid var(--border);color:var(--foreground)}
+.waiver-privacy,.waiver-review{font-size:13px;color:var(--soft);margin:24px 0}
+.waiver-print{min-width:210px}
+@media(max-width:700px){.waiver-agreement,.waiver-form{padding:24px 20px}.waiver-fields{grid-template-columns:1fr;gap:17px}.waiver-agreement h2,.waiver-form h2{font-size:26px}.waiver-print{width:100%}}
+.waiver-form [hidden]{display:none!important}

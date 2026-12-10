@@ -1,0 +1,17 @@
+// An authenticated form; player details never appear in URLs or shared caches.
+export async function onRequest({request,env}){
+ const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'"};
+ const respond=(s,status=200)=>new Response(s,{headers,status});
+ if(!env.WAIVERS||!env.CHECKIN_PASSWORD)return respond('Staff access is not configured.',503);
+ if(request.headers.get('Authorization')!=='Basic '+btoa('staff:'+env.CHECKIN_PASSWORD)){
+ headers['WWW-Authenticate']='Basic realm="Pondview staff"';return respond('Staff sign-in required.',401)}
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const base='<meta name="viewport" content="width=device-width,initial-scale=1"><title>Pondview check-in</title><h1>Pondview staff check-in</h1><form method="post"><label>Email, phone or confirmation code <input name="q" maxlength="254" required></label> <button>Find waiver</button></form>';
+ if(request.method==='GET')return respond(base);
+ if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin)return respond('Forbidden',403);
+ const f=await request.formData(),q=String(f.get('q')||'').trim().toLowerCase();
+ if(!q||q.length>254)return respond('Invalid search',400);
+ if(f.get('confirm')==='yes')await env.WAIVERS.prepare('UPDATE waivers SET confirmed_at=COALESCE(confirmed_at,CURRENT_TIMESTAMP) WHERE receipt=?').bind(q).run();
+ const {results}=await env.WAIVERS.prepare('SELECT participant,signer,version,signed_at,confirmed_at,receipt FROM waivers WHERE contact=? OR receipt=? ORDER BY signed_at DESC LIMIT 50').bind(q.includes('@')?q:q.replace(/[ ()-]/g,''),q).all();
+ return respond(base+results.map(r=>'<p><b>'+esc(r.participant)+'</b> · Signed by '+esc(r.signer)+' · '+esc(r.signed_at)+' · '+esc(r.version)+' · '+(r.confirmed_at?'Confirmed':(q===r.receipt?'<form method="post"><input type="hidden" name="q" value="'+esc(q)+'"><button name="confirm" value="yes">I checked the signer’s identity and code in person</button></form>':'Ask for the signer’s code to confirm in person.'))+'</p>').join('')+(results.length?'':'<p>No waiver found.</p>'));
+}
