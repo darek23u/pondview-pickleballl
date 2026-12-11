@@ -1,7 +1,7 @@
 import { Award, ShowerHead, Toilet, CircleDot, MapPin } from 'lucide-react';
 import { ExternalLink, Photo, Awning, ScheduleButton, RECLUB, FACEBOOK, CONTACT_EMAIL } from './UI';
 const rules = [
- ['Safety First','Safety is our first priority. Stop playing when an unsafe situation arises, such as a stray ball or a player getting injured. Warn adjacent courts if you hit a ball onto their court, and alert the Pondview team when someone needs help.'],
+ ['Safety First','Safety is our first priority. Stop playing when an unsafe situation arises, such as a stray ball or a player getting injured. Warn adjacent courts if you hit a ball onto their court, and alert a staff when someone needs help.'],
  ['Basic Manners','Treat all players, officials, volunteers, staff, and spectators with courtesy and respect.'],
  ['Dress for safe play','Wear safe and proper attire, including shirts and non-marking shoes made for court sports. Proper eye protection is strongly recommended.'],
  ['Be honest about health','Tell Coach Byron or a staff member privately about any health condition or injury that could affect your safety on court. Sit out or stop playing if you feel unwell.'],['Look after your guests','Accept responsibility for your guests and family members in attendance.'],
