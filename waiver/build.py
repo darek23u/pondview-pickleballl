@@ -1,14 +1,16 @@
 import pathlib,re,json
 P=pathlib.Path
 terms={
-  "IN CONSIDERATION OF": "the opportunity to play at Pondview Pickleball in Iba, Zambales, I voluntarily accept the ordinary risks of court rentals, open play, lessons and events. This agreement covers visits through the six-month expiry date on my receipt.",
-  "I UNDERSTAND": "that falls, collisions, ball or paddle strikes, and heat can cause injury, sometimes serious or fatal. I will follow court rules, be honest about health conditions that affect safe play, and stop and tell staff if I feel unwell or see a hazard. Staff may call for emergency help.",
-  "I HEREBY RELEASE": "Pondview and its staff from my own claims for injury or property damage caused solely by those ordinary risks. This release does not cover negligence, unsafe maintenance, fraud or intentional misconduct. I keep all rights that Philippine law does not allow me to waive.",
-  "IF SIGNING FOR A MINOR,": "I confirm that I am the named child’s parent or legal guardian. I give permission for the child to play and will explain the safety rules. The child retains their independent legal rights."
+  "IN CONSIDERATION OF": "being allowed to use the courts at Pondview Pickleball in Iba, Zambales, I voluntarily enter into this agreement. It covers court rentals, open play, lessons and club events, including return visits through the six-month expiry date shown on my receipt.",
+  "I UNDERSTAND": "that pickleball involves sudden stops, quick changes of direction and play close to other players. I could slip, fall, collide with a player or net post, or be struck by a ball or paddle. These risks can cause sprains, fractures or eye injuries and, in rare cases, permanent injury or death. I accept the ordinary risks of play.",
+  "I AGREE": "to wear suitable court shoes, follow the Code of Conduct and give other players room to finish a point. If a ball rolls onto the court, the surface is wet or equipment appears damaged, I will stop play and alert the other players or staff before continuing.",
+  "I WILL": "play within my abilities and be honest about health conditions or injuries that affect my safety. I can discuss a concern privately with staff. If I feel dizzy, overheated or injured, I will stop playing and ask for help. If I cannot ask for help myself, staff may contact emergency services for me.",
+  "I HEREBY RELEASE": "Pondview Pickleball and its staff from my own claims for injury or property damage caused solely by the ordinary risks of play described above. This release does not cover negligence, unsafe court maintenance, fraud or intentional misconduct. I retain all rights that Philippine law does not allow me to waive.",
+  "IF SIGNING FOR A MINOR,": "I confirm that I am the named child’s parent or legal guardian and give permission for the child to participate. I will explain the court rules and risks in language the child can understand. My signature records my permission; it does not give up the child’s independent legal rights."
 }
 consent="I have read this agreement and agree to it. I intend my typed full name to be my electronic signature."
 privacy="Pondview Pickleball records the participant and signer names, adult or guardian selection, contact detail, agreement, signing time and check-in confirmation to verify participation and handle related claims."
-agreement=dict(version="PV-2026-12-11-2",terms=terms,consent=consent,privacy=privacy)
+agreement=dict(version="PV-2026-12-11-3",terms=terms,consent=consent,privacy=privacy)
 P('waiver/agreement.json').write_text(json.dumps(agreement,ensure_ascii=False,indent=2))
 p=P('waiver/index.html')
 s=p.read_text() if p.exists() else P('dist/waiver/index.html').read_text()
