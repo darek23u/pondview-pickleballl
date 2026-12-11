@@ -4,3 +4,9 @@ for(const [path,title] of [['play','Play'],['coach','Meet the Coach'],['facility
  await mkdir(`dist/${path}`,{recursive:true});
  await writeFile(`dist/${path}/index.html`,html.replace(/<title>.*?<\/title>/s,`<title>${title} | Pondview Pickleball</title>`));
 }
+
+for(const file of ['index.html','sign.js']){
+ await writeFile('dist/waiver/'+file,await readFile('waiver/'+file));
+}
+await mkdir('dist/assets',{recursive:true});
+await writeFile('dist/assets/waiver.css',await readFile('waiver/waiver.css'));
