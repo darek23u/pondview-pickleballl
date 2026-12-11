@@ -9,9 +9,8 @@ const rules = [
  ['Play with a clear head','Do not play if your movement or judgment is impaired by alcohol or other drugs.'],
  ['Choose the right level','When registering for leagues and tournaments, sign up for the appropriate level according to USA Pickleball standards. Pondview Pickleball reserves the right to move players to the proper competitive level of play.'],
  ['Show good sportsmanship','Always exhibit good sportsmanship when playing or spectating. Never direct any form of negativity or abuse at others.'],
- ['Respect the sound of the game','Portable speakers or music are not allowed in the club. Be considerate of the noise level when others are playing around you.'],
  ['Respect the equipment','Never throw your paddle or otherwise purposely mishandle any equipment.'],
- ['Encourage every player','Be respectful of players of lesser ability.'],
+ ['Encourage every player','Don’t belittle players of lesser ability.'],
  ['Make fair line calls','Always strive to make correct line calls. If in doubt, you must call the ball in.'],
  ['Wait before entering','Never go onto a court while a point is in progress if you are not part of the game.'],
 ];
