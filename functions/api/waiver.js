@@ -1,3 +1,4 @@
+import {dates} from '../../lib/validity.js';
 import agreement from '../../waiver/agreement.json';
 export async function onRequestPost({request,env}){
  const reply=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
@@ -13,7 +14,7 @@ export async function onRequestPost({request,env}){
  for(let attempt=0;attempt<12;attempt++){
  const digits=crypto.getRandomValues(new Uint32Array(1))[0]%1000000;
  const receipt='pondviewpb'+String(digits).padStart(6,'0');
- try{const saved=await env.WAIVERS.prepare('INSERT INTO waivers(receipt,participant,signer,role,contact,version,agreement,signed_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(receipt) DO NOTHING').bind(receipt,(d.role==='adult'?d.signer:d.child).trim(),d.signer.trim(),d.role,contact,agreement.version,JSON.stringify(agreement),signed).run();if(saved.meta.changes===1)return reply({receipt},201)}catch{return reply({},503)}
+ try{const saved=await env.WAIVERS.prepare('INSERT INTO waivers(receipt,participant,signer,role,contact,version,agreement,signed_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(receipt) DO NOTHING').bind(receipt,(d.role==='adult'?d.signer:d.child).trim(),d.signer.trim(),d.role,contact,agreement.version,JSON.stringify(agreement),signed).run();if(saved.meta.changes===1)return reply({receipt,...dates(signed)},201)}catch{return reply({},503)}
  }
  return reply({},503)
 }
