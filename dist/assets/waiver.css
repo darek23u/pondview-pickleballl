@@ -20,3 +20,5 @@
 .waiver-print{min-width:210px}
 @media(max-width:700px){.waiver-agreement,.waiver-form{padding:24px 20px}.waiver-fields{grid-template-columns:1fr;gap:17px}.waiver-agreement h2,.waiver-form h2{font-size:26px}.waiver-print{width:100%}}
 .waiver-form [hidden]{display:none!important}
+
+.waiver-form .required-mark{color:#ff8585;font-weight:700}
