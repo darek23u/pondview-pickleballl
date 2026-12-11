@@ -9,7 +9,11 @@ export async function onRequestPost({request,env}){
  if(!name(d.signer)||!['adult','guardian'].includes(d.role)||d.role==='guardian'&&!name(d.child)||d.accept!=='on'||typeof d.contact!=='string')return reply({},400);
  let contact=d.contact.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){contact=contact.replace(/[ ()-]/g,'');if(!/^\+?\d{7,15}$/.test(contact))return reply({},400)}
  if(contact.length>254)return reply({},400);
- const receipt=crypto.randomUUID(),signed=new Date().toISOString();
- try{await env.WAIVERS.prepare('INSERT INTO waivers(receipt,participant,signer,role,contact,version,agreement,signed_at) VALUES(?,?,?,?,?,?,?,?)').bind(receipt,(d.role==='adult'?d.signer:d.child).trim(),d.signer.trim(),d.role,contact,agreement.version,JSON.stringify(agreement),signed).run()}catch{return reply({},503)}
- return reply({receipt},201)
+ const signed=new Date().toISOString();
+ for(let attempt=0;attempt<12;attempt++){
+ const digits=crypto.getRandomValues(new Uint32Array(1))[0]%1000000;
+ const receipt='pondviewpb'+String(digits).padStart(6,'0');
+ try{const saved=await env.WAIVERS.prepare('INSERT INTO waivers(receipt,participant,signer,role,contact,version,agreement,signed_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(receipt) DO NOTHING').bind(receipt,(d.role==='adult'?d.signer:d.child).trim(),d.signer.trim(),d.role,contact,agreement.version,JSON.stringify(agreement),signed).run();if(saved.meta.changes===1)return reply({receipt},201)}catch{return reply({},503)}
+ }
+ return reply({},503)
 }
