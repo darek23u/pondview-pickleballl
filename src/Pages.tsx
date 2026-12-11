@@ -2,16 +2,15 @@ import { Award, ShowerHead, Toilet, CircleDot, MapPin } from 'lucide-react';
 import { ExternalLink, Photo, Awning, ScheduleButton, RECLUB, FACEBOOK, CONTACT_EMAIL } from './UI';
 const rules = [
  ['Safety First','Safety is our first priority. Stop playing when an unsafe situation arises, such as a stray ball or a player getting injured. Warn adjacent courts if you hit a ball onto their court, and alert the Pondview team when someone needs help.'],
+ ['Basic Manners','Treat all players, officials, volunteers, staff, and spectators with courtesy and respect.'],
  ['Dress for safe play','Wear safe and proper attire, including shirts and non-marking shoes made for court sports. Proper eye protection is strongly recommended.'],
  ['Be honest about health','Tell Coach Byron or a staff member privately about any health condition or injury that could affect your safety on court. Sit out or stop playing if you feel unwell.'],['Look after your guests','Accept responsibility for your guests and family members in attendance.'],
  ['Keep the court clear','Keep the court and surrounding play area clean and free of debris.'],
  ['Leave shared spaces clean','Clean up after yourself and your guests in café or social areas.'],
  ['Play with a clear head','Do not play if your movement or judgment is impaired by alcohol or other drugs.'],
  ['Choose the right level','When registering for leagues and tournaments, sign up for the appropriate level according to USA Pickleball standards. Pondview Pickleball reserves the right to move players to the proper competitive level of play.'],
- ['Show good sportsmanship','Always exhibit good sportsmanship when playing or spectating. Never direct any form of negativity or abuse at others. Always strive to make correct line calls. If in doubt, you must call the ball in.'],
- ['Respect the equipment','Never throw your paddle or otherwise purposely mishandle any equipment.'],
+ ['Show good sportsmanship', 'Never direct any form of negativity or abuse at others. Always strive to make correct line calls. If in doubt, you must call the ball in.'],
  ['Encourage every player','Don’t belittle players of lesser ability.'],
- ['Make fair line calls','Always strive to make correct line calls. If in doubt, you must call the ball in.'],
  ['Wait before entering','Never go onto a court while a point is in progress if you are not part of the game.'],
 ];
 export const titles:Record<string,string>={'/play':'Play','/coach':'Meet the Coach','/facility':'Facility','/about':'About Us','/contact':'Contact Us','/code-of-conduct':'Code of Conduct','/waiver':'Participant Waiver','/thank-you':'Thank you'};
