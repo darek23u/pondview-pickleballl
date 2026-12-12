@@ -1,0 +1,51 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {onRequestPost} from '../functions/api/waiver.js';
+import {onRequest} from '../functions/api/checkin.js';
+import {ensureEmailSchema} from '../lib/email-schema.js';
+import agreement from '../waiver/agreement.json' with {type:'json'};
+
+const sql=new DatabaseSync(':memory:');
+sql.exec(readFileSync(new URL('../migrations/0001_waivers.sql',import.meta.url),'utf8'));
+sql.exec('PRAGMA foreign_keys=ON');
+sql.prepare('INSERT INTO waivers VALUES (?,?,?,?,?,?,?,?,?)').run('PV1001','Old Player','Old Player','adult','09123456789','PV-2026-12-11-3','original snapshot','2026-12-11T12:00:00Z',null);
+sql.prepare('INSERT INTO waivers VALUES (?,?,?,?,?,?,?,?,?)').run('PV1002','Existing Player','Existing Player','adult','EXISTING@example.test','PV-2026-12-11-3','original email snapshot','2026-12-11T12:00:00Z',null);
+function prepared(query,args=[]){
+ const execute=()=>{const stmt=sql.prepare(query);const before=sql.prepare('select total_changes() as n').get().n;const results=stmt.columns().length?stmt.all(...args):(stmt.run(...args),[]);return {results,meta:{changes:sql.prepare('select total_changes() as n').get().n-before}}};
+ return {bind:(...args)=>prepared(query,args),execute,all:async()=>execute(),run:async()=>execute(),first:async()=>execute().results[0]};
+}
+const db={prepare:prepared,batch:async statements=>{sql.exec('BEGIN');try{const results=statements.map(s=>s.execute());sql.exec('COMMIT');return results}catch(e){sql.exec('ROLLBACK');throw e}}};
+await ensureEmailSchema(db);await ensureEmailSchema(db);
+assert.equal(sql.prepare("select email,agreement from waivers where receipt='PV1001'").get().email,'');
+assert.equal(sql.prepare("select agreement from waivers where receipt='PV1001'").get().agreement,'original snapshot');
+assert.equal(sql.prepare("select email from waivers where receipt='PV1002'").get().email,'existing@example.test');
+const env={WAIVERS:db,CHECKIN_PASSWORD:'test-only',BREVO_API_KEY:'mock',BREVO_MARKETING_LIST_ID:'123',BREVO_DOI_TEMPLATE_ID:'456'};
+const calls=[];
+globalThis.fetch=async(url,opts)=>{calls.push({url,body:JSON.parse(opts.body)});return new Response('{}',{status:201})};
+const base={version:agreement.version,role:'adult',signer:'Mika Santos',email:'MIKA@example.test',accept:'on'};
+const sign=async(params,override=env)=>{
+ const res=await onRequestPost({request:new Request('https://pondviewpb.com/api/waiver',{method:'POST',headers:{Origin:'https://pondviewpb.com','Content-Type':'application/json'},body:JSON.stringify({...base,...params})}),env:override});
+ return {status:res.status,...await res.json()};
+};
+assert.equal((await sign({email:'09123456789'})).status,400);
+let result=await sign({});
+assert.equal(result.status,201);assert.match(result.receipt,/^PV\d{4}$/);assert.equal(result.emailStatus,'accepted');assert.equal(calls.length,1);
+assert.equal(calls[0].body.to[0].email,'mika@example.test');
+assert.ok(calls[0].body.attachment[0].content);
+assert.match(Buffer.from(calls[0].body.attachment[0].content,'base64').toString(),/Signed electronically by: Mika Santos/);
+const renew=await sign({email:'mika@example.test',marketing:'on'});
+assert.equal(renew.status,200);assert.equal(renew.receipt,result.receipt);assert.equal(renew.renewed,true);
+assert.equal(calls.length,3);assert.match(calls[2].url,/doubleOptinConfirmation$/);
+assert.equal(sql.prepare('select count(*) n from waiver_signings').get().n,1);
+assert.equal(sql.prepare('select count(*) n from marketing_requests').get().n,1);
+const child=await sign({role:'guardian',child:'Other Player'});
+assert.notEqual(child.receipt,result.receipt);
+const existing=await sign({signer:'Existing Player',email:'existing@example.test'});
+assert.equal(existing.receipt,'PV1002');
+assert.equal((await sign({signer:'No Config',email:'unconfigured@example.test'},{WAIVERS:db})).emailStatus,'not_configured');
+globalThis.fetch=async()=>new Response('{}',{status:429});
+assert.equal((await sign({signer:'Delivery Failure',email:'fail@example.test'})).emailStatus,'failed');
+const request=new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Origin:'https://pondviewpb.com',Authorization:'Basic '+btoa('staff:test-only')},body:new URLSearchParams({q:'MIKA@example.test'})});
+const response=await onRequest({request,env});assert.equal(response.status,200);assert.match(await response.text(),/Mika Santos/);
+console.log('Migration, validation, renewal/history, family records, receipt attachment, optional confirmation, missing config, provider failure, staff email search: PASS');

@@ -23,3 +23,6 @@
 
 .waiver-form .required-mark{color:#ff2424;font-weight:700}
 .information-page a.conduct-link{display:inline-block;padding:.7em 1.1em;border:1px solid #d4b568;border-radius:.35em;color:#eaca83;background:#20231c;text-decoration:none;font-weight:600}.information-page a.conduct-link:hover,.information-page a.conduct-link:focus-visible{background:#443820;color:#fff1ce;border-color:#ffe39e}
+.waiver-form .marketing-check{border:1px solid #424c39;padding:16px;border-radius:6px;background:#151a14;margin:18px 0 24px}
+.marketing-check small{display:block;color:#b5b9ae;margin-top:4px}
+.waiver-form #result{line-height:1.65;color:var(--gold)}

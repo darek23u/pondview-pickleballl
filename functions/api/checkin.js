@@ -1,5 +1,6 @@
 import {dates,expirySQL} from '../../lib/validity.js';
-import agreement from '../../waiver/agreement.json';
+import {ensureEmailSchema} from '../../lib/email-schema.js';
+import agreement from '../../waiver/agreement.json' with {type:'json'};
 // An authenticated form; player details never appear in URLs or shared caches.
 export async function onRequest({request,env}){
  const headers={'Cache-Control':'no-store','Referrer-Policy':'same-origin','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'"};
@@ -7,12 +8,13 @@ export async function onRequest({request,env}){
  if(!env.WAIVERS||!env.CHECKIN_PASSWORD)return respond('Staff access is not configured.',503);
  if(request.headers.get('Authorization')!=='Basic '+btoa('staff:'+env.CHECKIN_PASSWORD)){
  headers['WWW-Authenticate']='Basic realm="Pondview staff"';return respond('Staff sign-in required.',401)}
+ try{await ensureEmailSchema(env.WAIVERS)}catch{return respond('Waiver database upgrade unavailable. Please contact support.',503);}
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const code=r=>'<code>'+esc(/^pondviewpb[0-9]{6}$/.test(r)?r.slice(-6):r)+'</code>';
  const identity=r=>'<input type="hidden" name="id" value="'+esc(r.receipt)+'"><input type="hidden" name="stamp" value="'+esc(r.signed_at)+'">';
  const removeButton=r=>'<form method="post">'+identity(r)+'<button class="remove" name="action" value="review">Delete</button></form>';
  const listButton=(offset=0)=>'<form method="post"><input type="hidden" name="list" value="current"><input type="hidden" name="offset" value="'+offset+'"><button class="secondary">'+(offset?'Next 50':'Show all current waivers')+'</button></form>';
- const base='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/staff-waivers.css?v=delete1"><title>Waiver desk | Pondview</title><header><small>PONDVIEW PICKLEBALL · STAFF</small><h1>Waiver desk</h1></header><main><section><form method="post"><label for="q">Search waivers</label><div class="search"><input id="q" type="search" name="q" maxlength="254" placeholder="Name, code, email or phone" required><button>Search</button></div></form>'+listButton()+'</section>';
+ const base='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/staff-waivers.css?v=delete1"><title>Waiver desk | Pondview</title><header><small>PONDVIEW PICKLEBALL · STAFF</small><h1>Waiver desk</h1></header><main><section><form method="post"><label for="q">Search waivers</label><div class="search"><input id="q" type="search" name="q" maxlength="254" placeholder="Name, code or email" required><button>Search</button></div></form>'+listButton()+'</section>';
  if(request.method==='GET')return respond(base);
  if(request.method!=='POST'||!(request.headers.get('Origin')===new URL(request.url).origin || (['null',null].includes(request.headers.get('Origin')) && request.headers.get('Sec-Fetch-Site')==='same-origin')))return respond('Forbidden',403);
  const f=await request.formData(),q=String(f.get('q')||'').trim().toLowerCase();
@@ -28,13 +30,13 @@ export async function onRequest({request,env}){
  if(f.get('list')==='current'){
   const offset=Number(f.get('offset')||0);
   if(!Number.isSafeInteger(offset)||offset<0)return respond('Invalid page',400);
-  const {results}=await env.WAIVERS.prepare(`SELECT participant,signed_at,receipt FROM waivers WHERE version IN (?,?,?,?) AND ${expirySQL} >= date('now','+8 hours') ORDER BY signed_at DESC,receipt LIMIT 51 OFFSET ?`).bind(agreement.version,'PV-2026-12-11-2','PV-2026-12-11-1','PV-2026-12-10-1',offset).all();
-  const rows=results.slice(0,50).map(r=>'<tr><td>'+esc(r.participant)+'</td><td>'+dates(r.signed_at).signedDate+'</td><td>'+dates(r.signed_at).expiresOn+'</td><td>'+code(r.receipt)+'</td><td>'+removeButton(r)+'</td></tr>').join('');
-  return respond(base+'<h2>Current waivers</h2>'+(rows?'<div class="scroll"><table><tr><th>Player</th><th>Signed</th><th>Valid through (PH)</th><th>Code</th><th>Action</th></tr>'+rows+'</table></div>':'<p>No current waivers on this page.</p>')+(results.length>50?listButton(offset+50):''));
+  const {results}=await env.WAIVERS.prepare(`SELECT participant,email,signed_at,receipt FROM waivers WHERE version IN (?,?,?,?,?) AND ${expirySQL} >= date('now','+8 hours') ORDER BY signed_at DESC,receipt LIMIT 51 OFFSET ?`).bind(agreement.version,'PV-2026-12-11-3','PV-2026-12-11-2','PV-2026-12-11-1','PV-2026-12-10-1',offset).all();
+  const rows=results.slice(0,50).map(r=>'<tr><td>'+esc(r.participant)+'</td><td>'+esc(r.email||'Email needed')+'</td><td>'+dates(r.signed_at).signedDate+'</td><td>'+dates(r.signed_at).expiresOn+'</td><td>'+code(r.receipt)+'</td><td>'+removeButton(r)+'</td></tr>').join('');
+  return respond(base+'<h2>Current waivers</h2>'+(rows?'<div class="scroll"><table><tr><th>Player</th><th>Email</th><th>Signed</th><th>Valid through (PH)</th><th>Code</th><th>Action</th></tr>'+rows+'</table></div>':'<p>No current waivers on this page.</p>')+(results.length>50?listButton(offset+50):''));
  }
  if(!q||q.length>254)return respond('Invalid search',400);
  const receipt=/^(pv)?[0-9]{4}$/.test(q)?'PV'+q.slice(-4):/^[0-9]{6}$/.test(q)?'pondviewpb'+q:q;
- if(f.get('confirm')==='yes')await env.WAIVERS.prepare('UPDATE waivers SET confirmed_at=COALESCE(confirmed_at,CURRENT_TIMESTAMP) WHERE receipt=? AND '+expirySQL+" >= date('now','+8 hours') AND version IN (?,?,?,?)").bind(receipt,agreement.version,'PV-2026-12-11-2','PV-2026-12-11-1','PV-2026-12-10-1').run();
- const {results}=await env.WAIVERS.prepare('SELECT participant,signer,version,signed_at,confirmed_at,receipt FROM waivers WHERE contact=? OR receipt=? OR instr(lower(participant),?)>0 OR instr(lower(signer),?)>0 ORDER BY signed_at DESC LIMIT 50').bind(q.includes('@')?q:q.replace(/[ ()-]/g,''),receipt,q,q).all();
- return respond(base+results.map(r=>'<article><h3>'+esc(r.participant)+'</h3>Code: '+code(r.receipt)+'<p>Signed by '+esc(r.signer)+' · '+dates(r.signed_at).signedDate+' · Valid through '+dates(r.signed_at).expiresOn+' · '+(dates(r.signed_at).expiresOn<dates(new Date().toISOString()).signedDate||![agreement.version,'PV-2026-12-11-2','PV-2026-12-11-1','PV-2026-12-10-1'].includes(r.version)?'Renewal required':r.confirmed_at?'Confirmed':(receipt===r.receipt?'<form method="post"><input type="hidden" name="q" value="'+esc(q)+'"><button name="confirm" value="yes">I checked the signer’s identity and code in person</button></form>':'Ask for the signer’s code to confirm in person.'))+'</p>'+removeButton(r)+'</article>').join('')+(results.length?'':'<p>No waiver found.</p>'));
+ if(f.get('confirm')==='yes')await env.WAIVERS.prepare('UPDATE waivers SET confirmed_at=COALESCE(confirmed_at,CURRENT_TIMESTAMP) WHERE receipt=? AND '+expirySQL+" >= date('now','+8 hours') AND version IN (?,?,?,?,?)").bind(receipt,agreement.version,'PV-2026-12-11-3','PV-2026-12-11-2','PV-2026-12-11-1','PV-2026-12-10-1').run();
+ const {results}=await env.WAIVERS.prepare('SELECT participant,signer,email,version,signed_at,confirmed_at,receipt FROM waivers WHERE email=? OR receipt=? OR instr(lower(participant),?)>0 OR instr(lower(signer),?)>0 ORDER BY signed_at DESC LIMIT 50').bind(q,receipt,q,q).all();
+ return respond(base+results.map(r=>'<article><h3>'+esc(r.participant)+'</h3><p>'+esc(r.email||'Legacy record · email needed on next signing')+'</p>Code: '+code(r.receipt)+'<p>Signed by '+esc(r.signer)+' · '+dates(r.signed_at).signedDate+' · Valid through '+dates(r.signed_at).expiresOn+' · '+(dates(r.signed_at).expiresOn<dates(new Date().toISOString()).signedDate||![agreement.version,'PV-2026-12-11-3','PV-2026-12-11-2','PV-2026-12-11-1','PV-2026-12-10-1'].includes(r.version)?'Renewal required':r.confirmed_at?'Confirmed':(receipt===r.receipt?'<form method="post"><input type="hidden" name="q" value="'+esc(q)+'"><button name="confirm" value="yes">I checked the signer’s identity and code in person</button></form>':'Ask for the signer’s code to confirm in person.'))+'</p>'+removeButton(r)+'</article>').join('')+(results.length?'':'<p>No waiver found.</p>'));
 }

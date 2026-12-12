@@ -29,17 +29,16 @@ The form includes name, email, contact reason, and message, a honeypot, and the 
 
 Official setup and activation documentation: https://formsubmit.co/ and https://formsubmit.co/help
 
-## Existing Cloudflare Pages settings
+## Cloudflare Pages settings
 
 | Setting | Value |
 | --- | --- |
 | Production branch | `main` |
 | Root directory | Repository root (leave blank) |
-| Build command | `exit 0` |
+| Build command | `npm run build` |
 | Build output directory | `dist` |
-| Environment variable | `SKIP_DEPENDENCY_INSTALL=true` |
 
-Because this setup publishes prebuilt files, always commit the updated `dist` folder along with source changes. Editing `src` alone does not update the live site. Push to the connected production branch and check the Cloudflare Pages deployment for that new commit.
+Cloudflare rebuilds the site from source on deployment. Waiver email and database configuration instructions: [waiver/SETUP.md](waiver/SETUP.md).
 
 ## Local development and future edits
 
