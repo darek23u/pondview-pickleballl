@@ -6,7 +6,7 @@
 .waiver-agreement{padding:30px 34px;margin:38px 0 45px;border:1px solid var(--border);background:#171b16}
 .waiver-agreement h2,.waiver-form h2{font-size:30px;margin:0 0 22px}
 .waiver-agreement h3{font:600 17px Arial,sans-serif;color:var(--gold);margin:23px 0 7px}
-.waiver-agreement p{color:var(--soft);font-size:15px;margin:0}
+.waiver-agreement p{color:var(--soft);font-size:16px;margin:0}
 .waiver-form{padding:32px 34px;border-top:2px solid var(--gold);background:#191e17}
 .waiver-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
 .waiver-form label{display:block;color:var(--foreground);font-size:14px}
