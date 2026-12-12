@@ -1,7 +1,7 @@
 import {dates} from '../../lib/validity.js';
 import {ensureEmailSchema} from '../../lib/email-schema.js';
 import {sendSigningEmails,marketingConsent} from '../../lib/email.js';
-import agreement from '../../waiver/agreement.json' with {type:'json'};
+import agreement from '../../lib/agreement.js';
 export async function onRequestPost({request,env}){
  const reply=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
  if(request.headers.get('Origin')!==new URL(request.url).origin || !request.headers.get('Content-Type')?.startsWith('application/json'))return reply({},403);

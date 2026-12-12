@@ -1,6 +1,6 @@
 import {dates,expirySQL} from '../../lib/validity.js';
 import {ensureEmailSchema} from '../../lib/email-schema.js';
-import agreement from '../../waiver/agreement.json' with {type:'json'};
+import agreement from '../../lib/agreement.js';
 // An authenticated form; player details never appear in URLs or shared caches.
 export async function onRequest({request,env}){
  const headers={'Cache-Control':'no-store','Referrer-Policy':'same-origin','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'"};
