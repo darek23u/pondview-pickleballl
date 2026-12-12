@@ -24,7 +24,8 @@ export async function onRequestPost({request,env}){
  const receipt='PV'+String(digits).padStart(4,'0');
  try{
   const terms=JSON.stringify(agreement);
-  const [, updated, inserted]=await db.batch([
+  const [previousEmail, , updated, inserted]=await db.batch([
+   db.prepare("SELECT 1 AS seen FROM waivers WHERE email=? UNION ALL SELECT 1 FROM waiver_signings WHERE email=? LIMIT 1").bind(email,email),
    db.prepare('INSERT INTO waiver_signings SELECT receipt,participant,signer,role,email,version,agreement,signed_at,confirmed_at FROM waivers WHERE receipt=('+match+')').bind(...key),
    db.prepare('UPDATE waivers SET participant=?,signer=?,role=?,email=?,version=?,agreement=?,signed_at=?,confirmed_at=NULL WHERE receipt=('+match+') RETURNING receipt').bind(participant,signer,d.role,email,agreement.version,terms,signed,...key),
    db.prepare('INSERT INTO waivers(receipt,participant,signer,role,email,version,agreement,signed_at) SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS ('+match+') ON CONFLICT(receipt) DO NOTHING RETURNING receipt').bind(receipt,participant,signer,d.role,email,agreement.version,terms,signed,...key)
@@ -34,7 +35,7 @@ export async function onRequestPost({request,env}){
     const info={receipt:record.receipt,renewed:!!existing,...dates(signed)};
     const optIn=d.marketing==='on';
     if(optIn)await db.prepare('INSERT INTO marketing_requests(email,requested_at,consent) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET requested_at=excluded.requested_at,consent=excluded.consent').bind(email,signed,marketingConsent).run().catch(()=>{});
-    const delivery=await sendSigningEmails(env,{...info,participant,signer,role:d.role,email,agreement},optIn);
+    const delivery=await sendSigningEmails(env,{...info,participant,signer,role:d.role,email,agreement,firstVisit:!previousEmail.results.length},optIn);
     return reply({...info,...delivery},existing?200:201);
   }
  }catch{return reply({},503)}
