@@ -9,8 +9,8 @@ const rules = [
  ['Leave shared spaces clean','Clean up after yourself and your guests in café or social areas.'],
  ['Play with a clear head','Do not play if your movement or judgment is impaired by alcohol or other drugs.'],
  ['Choose the right level','When registering for leagues and tournaments, sign up for the appropriate level according to USA Pickleball standards. Pondview Pickleball reserves the right to move players to the proper competitive level of play.'],
- ['Show good sportsmanship', 'Never direct any form of negativity or abuse at others. Always strive to make correct line calls. If in doubt, you must call the ball in.'],
- ['Encourage every player','Don’t belittle players of lesser ability.'],
+ ['Practice good sportsmanship', 'Never direct any form of negativity or abuse at others. Always strive to make fair line calls. If in doubt, you must call the ball in.'],
+ ['Encourage every player','Don’t belittle players of lesser ability. Avoid hitting excessively to a weaker player.'],
  ['Wait before entering','Never go onto a court while a point is in progress if you are not part of the game.'],
 ];
 export const titles:Record<string,string>={'/play':'Play','/coach':'Meet the Coach','/facility':'Facility','/about':'About Us','/contact':'Contact Us','/code-of-conduct':'Code of Conduct','/waiver':'Participant Waiver','/thank-you':'Thank you'};
