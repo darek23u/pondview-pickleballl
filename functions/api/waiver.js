@@ -1,3 +1,4 @@
+import {verify} from '../../lib/guard.js';
 import {dates} from '../../lib/validity.js';
 import {ensureEmailSchema} from '../../lib/email-schema.js';
 import {sendSigningEmails,marketingConsent} from '../../lib/email.js';
@@ -6,12 +7,14 @@ export async function onRequestPost({request,env}){
  const reply=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
  if(request.headers.get('Origin')!==new URL(request.url).origin || !request.headers.get('Content-Type')?.startsWith('application/json'))return reply({},403);
  if(!env.WAIVERS)return reply({},503);
- let d;try{const raw=await request.text();if(raw.length>4096)return reply({},413);d=JSON.parse(raw)}catch{return reply({},400)}
+ let d;try{const raw=await request.text();if(raw.length>8192)return reply({},413);d=JSON.parse(raw)}catch{return reply({},400)}
  if(!d||d.version!==agreement.version)return reply({},409);
  const name=x=>typeof x==='string'&&x.trim().length>=2&&x.length<=120&&!/[\x00-\x1f]/.test(x);
  if(!name(d.signer)||!['adult','guardian'].includes(d.role)||d.role==='guardian'&&!name(d.child)||d.accept!=='on'||typeof d.email!=='string')return reply({},400);
  const email=d.email.trim().toLowerCase();
  if(email.length>254||! /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)||/[\x00-\x1f]/.test(email))return reply({},400);
+ const blocked=await verify(env,request,d,'waiver');
+ if(blocked)return reply({},blocked);
  const clean=x=>x.trim().replace(/\s+/gu,' ');
  const participant=clean(d.role==='adult'?d.signer:d.child), signer=clean(d.signer);
  const match="SELECT receipt FROM waivers WHERE email=? AND lower(trim(participant))=lower(?) ORDER BY signed_at DESC,receipt LIMIT 1";

@@ -20,15 +20,25 @@ await ensureEmailSchema(db);await ensureEmailSchema(db);
 assert.equal(sql.prepare("select email,agreement from waivers where receipt='PV1001'").get().email,'');
 assert.equal(sql.prepare("select agreement from waivers where receipt='PV1001'").get().agreement,'original snapshot');
 assert.equal(sql.prepare("select email from waivers where receipt='PV1002'").get().email,'existing@example.test');
-const env={WAIVERS:db,CHECKIN_PASSWORD:'test-only',BREVO_API_KEY:'mock',BREVO_MARKETING_LIST_ID:'123',BREVO_DOI_TEMPLATE_ID:'456'};
+const env={WAIVERS:db,TURNSTILE_SECRET_KEY:'test',CHECKIN_PASSWORD:'test-only',BREVO_API_KEY:'mock',BREVO_MARKETING_LIST_ID:'123',BREVO_DOI_TEMPLATE_ID:'456'};
 const calls=[];
-globalThis.fetch=async(url,opts)=>{calls.push({url,body:JSON.parse(opts.body)});return new Response('{}',{status:201})};
-const base={version:agreement.version,role:'adult',signer:'Mika Santos',email:'MIKA@example.test',accept:'on'};
+function verifyToken(opts){
+ const token=JSON.parse(opts.body).response;
+ return Response.json({success:token!=='bad',hostname:'pondviewpb.com',action:token});
+}
+globalThis.fetch=async(url,opts)=>{
+ if(url.endsWith('/siteverify'))return verifyToken(opts);
+ calls.push({url,body:JSON.parse(opts.body)});return new Response('{}',{status:201})};
+const base={'cf-turnstile-response':'waiver',version:agreement.version,role:'adult',signer:'Mika Santos',email:'MIKA@example.test',accept:'on'};
 const sign=async(params,override=env)=>{
  const res=await onRequestPost({request:new Request('https://pondviewpb.com/api/waiver',{method:'POST',headers:{Origin:'https://pondviewpb.com','Content-Type':'application/json'},body:JSON.stringify({...base,...params})}),env:override});
  return {status:res.status,...await res.json()};
 };
 assert.equal((await sign({email:'09123456789'})).status,400);
+for(const fields of [{_honey:'spam'},{'cf-turnstile-response':''},{'cf-turnstile-response':'contact'},{'cf-turnstile-response':'bad'}]){
+ assert.equal((await sign(fields)).status,403);
+}
+assert.equal(calls.length,0);
 let result=await sign({});
 assert.equal(result.status,201);assert.match(result.receipt,/^PV\d{4}$/);assert.equal(result.emailStatus,'accepted');assert.equal(calls.length,1);
 assert.equal(calls[0].body.to[0].email,'mika@example.test');
@@ -45,9 +55,30 @@ const child=await sign({role:'guardian',child:'Other Player'});
 assert.notEqual(child.receipt,result.receipt);assert.doesNotMatch(calls[3].body.subject,/Welcome/);
 const existing=await sign({signer:'Existing Player',email:'existing@example.test'});
 assert.equal(existing.receipt,'PV1002');
-assert.equal((await sign({signer:'No Config',email:'unconfigured@example.test'},{WAIVERS:db})).emailStatus,'not_configured');
-globalThis.fetch=async()=>new Response('{}',{status:429});
+assert.equal((await sign({signer:'No Config',email:'unconfigured@example.test'},{WAIVERS:db,TURNSTILE_SECRET_KEY:'test'})).emailStatus,'not_configured');
+globalThis.fetch=async(url,opts)=>url.endsWith('/siteverify')?verifyToken(opts):new Response('{}',{status:429});
 assert.equal((await sign({signer:'Delivery Failure',email:'fail@example.test'})).emailStatus,'failed');
 const request=new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Origin:'https://pondviewpb.com',Authorization:'Basic '+btoa('staff:test-only')},body:new URLSearchParams({q:'MIKA@example.test'})});
 const response=await onRequest({request,env});assert.equal(response.status,200);assert.match(await response.text(),/Mika Santos/);
 console.log('Migration, validation, renewal/history, family records, receipt attachment, optional confirmation, missing config, provider failure, staff email search: PASS');
+
+const {onRequestPost:contact}=await import('../functions/api/contact.js');
+const origin='https://pondviewpb.com';
+const inquiry=async token=>contact({env,request:new Request(origin+'/api/contact',{
+ method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+ body:JSON.stringify({name:'Test',email:'user@example.test',reason:'Questions',message:'Hello','cf-turnstile-response':token})})});
+let delivered=0;
+globalThis.fetch=async(url,opts)=>{
+ if(url.endsWith('/siteverify'))return verifyToken(opts);
+ assert.equal(JSON.parse(opts.body).to[0].email,'contact@pondviewpb.com');
+ delivered++;
+ return Response.json({});
+};
+assert.equal((await inquiry('waiver')).status,403);
+for(let i=0;i<5;i++)assert.equal((await inquiry('contact')).status,200);
+assert.equal((await inquiry('contact')).status,429);
+assert.equal(delivered,5);
+const login=async auth=>onRequest({env,request:new Request(origin+'/api/checkin',{headers:{Authorization:'Basic '+btoa('staff:'+auth)}})});
+for(let i=0;i<10;i++)assert.equal((await login('wrong')).status,401);
+assert.equal((await login('test-only')).status,429);
+console.log('Turnstile, honeypot, contact routing and rate limits: PASS');

@@ -1,3 +1,4 @@
+import {allow} from '../../lib/guard.js';
 import {dates,expirySQL} from '../../lib/validity.js';
 import {ensureEmailSchema} from '../../lib/email-schema.js';
 import agreement from '../../lib/agreement.js';
@@ -7,7 +8,17 @@ export async function onRequest({request,env}){
  const headers={'Cache-Control':'no-store, no-transform','Referrer-Policy':'same-origin','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'"};
  const respond=(s,status=200)=>new Response(s+(s.startsWith('<!doctype html>')?'</main><footer><strong><em>© 2026 Pondview Pickleball - All rights reserved.</em></strong></footer>':''),{headers,status});
  if(!env.WAIVERS||!env.CHECKIN_PASSWORD)return respond('Staff access is not configured.',503);
- if(request.headers.get('Authorization')!=='Basic '+btoa('staff:'+env.CHECKIN_PASSWORD)){
+ const credentials=request.headers.get('Authorization');
+ if(credentials){
+   try {
+     const failed=credentials!=='Basic '+btoa('staff:'+env.CHECKIN_PASSWORD);
+     if(!await allow(env,request,'desk',10,300,failed)){
+       headers['Retry-After']='300';
+       return respond('Too many failed sign-ins. Try again in five minutes.',429);
+     }
+   }catch{return respond('Staff sign-in is temporarily unavailable.',503)}
+ }
+ if(credentials!=='Basic '+btoa('staff:'+env.CHECKIN_PASSWORD)){
  headers['WWW-Authenticate']='Basic realm="Pondview staff"';return respond('Staff sign-in required.',401)}
  try{await ensureEmailSchema(env.WAIVERS)}catch{return respond('Waiver database upgrade unavailable. Please contact support.',503);}
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

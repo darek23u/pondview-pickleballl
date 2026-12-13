@@ -10,7 +10,9 @@ for(const [path,title] of [['play','Play'],['coach','Meet the Coach'],['facility
 const script = await readFile('waiver/sign.js');
 const version = createHash('sha256').update(script).digest('hex').slice(0, 12);
 const filename = `sign-${version}.js`;
-const waiver = await readFile('waiver/index.html', 'utf8');
+const sitekey = process.env.VITE_TURNSTILE_SITE_KEY?.trim();
+if (!sitekey || !/^[a-zA-Z0-9_-]+$/.test(sitekey)) throw Error('Set VITE_TURNSTILE_SITE_KEY before building');
+const waiver = (await readFile('waiver/index.html', 'utf8')).replace('id="sign"', `id="sign" data-sitekey="${sitekey}"`);
 const source = 'src="/waiver/sign.js"';
 if (!waiver.includes(source)) throw new Error('Missing signing script in waiver/index.html');
 await writeFile(`dist/waiver/${filename}`, script);
