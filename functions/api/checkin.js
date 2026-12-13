@@ -3,7 +3,8 @@ import {ensureEmailSchema} from '../../lib/email-schema.js';
 import agreement from '../../lib/agreement.js';
 // An authenticated form; player details never appear in URLs or shared caches.
 export async function onRequest({request,env}){
- const headers={'Cache-Control':'no-store','Referrer-Policy':'same-origin','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'"};
+ // Keep Cloudflare from replacing staff-only emails with links that require a script.
+ const headers={'Cache-Control':'no-store, no-transform','Referrer-Policy':'same-origin','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'"};
  const respond=(s,status=200)=>new Response(s+(s.startsWith('<!doctype html>')?'</main><footer><strong><em>© 2026 Pondview Pickleball - All rights reserved.</em></strong></footer>':''),{headers,status});
  if(!env.WAIVERS||!env.CHECKIN_PASSWORD)return respond('Staff access is not configured.',503);
  if(request.headers.get('Authorization')!=='Basic '+btoa('staff:'+env.CHECKIN_PASSWORD)){
