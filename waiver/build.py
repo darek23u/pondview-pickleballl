@@ -19,5 +19,5 @@ s=re.sub(r'<main.*?</main>', '''<main id="main" class="page-main"><div class="wr
 s=re.sub(r'const form=document.querySelector.*?</script>',"})();</script>",s,flags=re.S)
 s=s.replace('Read and print','Read and electronically sign')
 s=re.sub(r'<script src="/waiver/sign\.js(?:\?[^"]*)?" defer></script>', '', s)
-s=s.replace('</body>','<script src="/waiver/sign.js?v=welcome1" defer></script></body>')
+s=s.replace('</body>','<script src="/waiver/sign.js" defer></script></body>')
 p.write_text(s); P('dist/waiver/index.html').write_text(s)
