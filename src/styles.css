@@ -126,3 +126,27 @@ a,button{transition:color .18s ease,background-color .18s ease,border-color .18s
 
 
 .hero-photo img{object-position:center center!important}.coach-page-grid .coach-cpr{font-size:14px;font-weight:700;letter-spacing:.2px;color:var(--gold)!important;margin:-10px 0 18px}
+
+/* Keep each icon and label centered in an equal share of the content width. */
+.home-main .amenity-strip {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding-inline: max(6%, calc((100% - 1240px)/2));
+  column-gap: 0;
+}
+.home-main .amenity-strip > span {
+  width: auto;
+  justify-content: center;
+  text-align: center;
+}
+.contact-grid .required-mark { color: #ff2424; font-weight: 700; }
+.contact-grid aside h3 { margin-bottom: 16px; }
+.contact-grid form { min-width: 0; }
+.contact-grid .cf-turnstile { margin-bottom: 20px; }
+@media (max-width: 860px) {
+  .home-main .amenity-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 460px) {
+  .home-main .amenity-strip > span { flex-direction: column; gap: 4px; }
+  .contact-grid aside { padding-inline: 16px; }
+}
