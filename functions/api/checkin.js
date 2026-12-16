@@ -1,3 +1,4 @@
+import {copyrightYear} from '../../lib/copyright.js';
 import {waiverPdf} from '../../lib/waiver-pdf.js';
 import {allow} from '../../lib/guard.js';
 import {dates,expirySQL} from '../../lib/validity.js';
@@ -7,7 +8,7 @@ import agreement from '../../lib/agreement.js';
 export async function onRequest({request,env}){
  // Keep Cloudflare from replacing staff-only emails with links that require a script.
  const headers={'Cache-Control':'no-store, no-transform','Referrer-Policy':'same-origin','Content-Type':'text/html;charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'self'; form-action 'self'; frame-ancestors 'none'"};
- const respond=(s,status=200)=>new Response(s+(s.startsWith('<!doctype html>')?'</main><footer><strong><em>© 2026 Pondview Pickleball - All rights reserved.</em></strong></footer>':''),{headers,status});
+ const respond=(s,status=200)=>new Response(s+(s.startsWith('<!doctype html>')?'</main><footer><strong><em>© '+copyrightYear()+' Pondview Pickleball - All rights reserved.</em></strong></footer>':''),{headers,status});
  if(!env.WAIVERS||!env.CHECKIN_PASSWORD)return respond('Staff access is not configured.',503);
  const credentials=request.headers.get('Authorization');
  if(credentials){
