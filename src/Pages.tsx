@@ -60,7 +60,7 @@ function Contact(){
  async function submit(event:FormEvent<HTMLFormElement>){
    event.preventDefault();
    const data=new FormData(event.currentTarget);
-   if(!data.get('cf-turnstile-response'))return setError('Please complete verification before submitting.');
+   if(!data.get('cf-turnstile-response'))return setError('Please wait for the security check, or complete it if prompted, then try again.');
    setBusy(true);
    setError('');
    try{
@@ -72,7 +72,7 @@ function Contact(){
    (window as Window & {turnstile?:{reset:()=>void}}).turnstile?.reset();
  }
  return <><p className="eyebrow">LET’S CONNECT</p><h1>Contact <em>Us.</em></h1><p className="page-intro">A question, an idea, or a way to grow the game together? We’d love to hear from you.</p><div className="contact-grid"><form method="post" action="/api/contact" onSubmit={submit}><label className="form-trap" aria-hidden="true">Leave this field empty<input type="text" name="_honey" tabIndex={-1} autoComplete="off"/></label><label>Your name <span className="required-mark" aria-hidden="true">*</span><input name="name" autoComplete="name" required maxLength={120}/></label><label>Your email <span className="required-mark" aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label>Reason for Contacting? <span className="required-mark" aria-hidden="true">*</span><select name="reason" required defaultValue=""><option value="" disabled>Select a reason</option>{reasons.map(r=><option key={r}>{r}</option>)}</select></label><label>Tell us more <span className="required-mark" aria-hidden="true">*</span><textarea name="message" rows={6} required maxLength={5000}/></label>
- <div className="cf-turnstile" data-sitekey={import.meta.env.VITE_TURNSTILE_SITE_KEY.trim()} data-theme="dark" data-size="flexible" data-action="contact"/>
+ <div className="cf-turnstile" data-sitekey={import.meta.env.VITE_TURNSTILE_SITE_KEY.trim()} data-theme="dark" data-size="flexible" data-appearance="interaction-only" data-action="contact"/>
  {error && <p role="alert">{error}</p>}
  <button className="button" disabled={busy} type="submit">{busy?'Sending…':'Submit'}</button></form><aside><h2>See you<br/><em>at Pondview.</em></h2><p>Iba, Zambales, Philippines</p><p><a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p><ExternalLink className="text-link" href={FACEBOOK}>Contact us on Facebook</ExternalLink><h3>Ready to play?</h3><ScheduleButton className="button outline"/></aside></div></>;}
 function Waiver(){return <a href="/waiver/">Open the participation agreement</a>}

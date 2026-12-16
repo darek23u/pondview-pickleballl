@@ -3,7 +3,7 @@ const f=document.querySelector('#sign'), b=f.querySelector('button'), out=docume
 const toggle=()=>{const minor=f.elements.role.value==='guardian';document.querySelector('#child').hidden=!minor;f.elements.child.disabled=!minor;f.elements.child.required=minor};
 toggle();f.elements.role.onchange=toggle;
 const guard = document.createElement('div');
-guard.innerHTML = '<div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-action="waiver"></div>';
+guard.innerHTML = '<div hidden><input name="_honey" tabindex="-1" autocomplete="off"></div><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-appearance="interaction-only" data-action="waiver"></div>';
 guard.lastElementChild.dataset.sitekey = f.dataset.sitekey;
 b.before(guard);
 const loader = document.createElement('script');
@@ -15,7 +15,7 @@ f.onsubmit=async e=>{e.preventDefault();b.disabled=true;out.textContent='Savingâ
 try {
   const data = new FormData(f);
   if (!data.get('cf-turnstile-response')) {
-    out.textContent='Please complete verification before signing.';
+    out.textContent='Please wait for the security check, or complete it if prompted, then try again.';
     b.disabled=false;
     return;
   }
