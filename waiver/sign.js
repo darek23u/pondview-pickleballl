@@ -28,7 +28,7 @@ try {
   if (r.status === 403) throw Error('Verification expired or failed. Please verify again.');
   if (r.status === 429) throw Error('Too many submissions. Please wait ten minutes or ask staff for help.');
   if (!r.ok) throw Error(r.status === 409 ? 'The agreement has changed. Reload and review it before signing.' :
-    r.status === 400 ? 'Check your name and enter a valid email address.' : 'Could not confirm your submission. Please ask staff for help.');
+    r.status === 400 ? 'Use letters and normal name punctuation, and enter a valid email address.' : 'Could not confirm your submission. Please ask staff for help.');
   const {receipt, renewed, emailStatus} = await r.json();
   if (!receipt) throw Error('No confirmation received. Please ask staff.');
 

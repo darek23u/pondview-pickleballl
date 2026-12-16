@@ -3,14 +3,14 @@ import {dates} from '../../lib/validity.js';
 import {ensureEmailSchema} from '../../lib/email-schema.js';
 import {sendSigningEmails,marketingConsent} from '../../lib/email.js';
 import agreement from '../../lib/agreement.js';
+import {validName} from '../../lib/names.js';
 export async function onRequestPost({request,env}){
  const reply=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
  if(request.headers.get('Origin')!==new URL(request.url).origin || !request.headers.get('Content-Type')?.startsWith('application/json'))return reply({},403);
  if(!env.WAIVERS)return reply({},503);
  let d;try{const raw=await request.text();if(raw.length>8192)return reply({},413);d=JSON.parse(raw)}catch{return reply({},400)}
  if(!d||d.version!==agreement.version)return reply({},409);
- const name=x=>typeof x==='string'&&x.trim().length>=2&&x.length<=120&&!/[\x00-\x1f]/.test(x);
- if(!name(d.signer)||!['adult','guardian'].includes(d.role)||d.role==='guardian'&&!name(d.child)||d.accept!=='on'||typeof d.email!=='string')return reply({},400);
+ if(!validName(d.signer)||!['adult','guardian'].includes(d.role)||d.role==='guardian'&&!validName(d.child)||d.accept!=='on'||typeof d.email!=='string')return reply({},400);
  const email=d.email.trim().toLowerCase();
  if(email.length>254||! /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)||/[\x00-\x1f]/.test(email))return reply({},400);
  const blocked=await verify(env,request,d,'waiver');
@@ -38,7 +38,7 @@ export async function onRequestPost({request,env}){
     const info={receipt:record.receipt,renewed:!!existing,...dates(signed)};
     const optIn=d.marketing==='on';
     if(optIn)await db.prepare('INSERT INTO marketing_requests(email,requested_at,consent) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET requested_at=excluded.requested_at,consent=excluded.consent').bind(email,signed,marketingConsent).run().catch(()=>{});
-    const delivery=await sendSigningEmails(env,{...info,participant,signer,role:d.role,email,agreement,firstVisit:!previousEmail.results.length},optIn);
+    const delivery=await sendSigningEmails(env,{...info,signed_at:signed,version:agreement.version,participant,signer,role:d.role,email,agreement,firstVisit:!previousEmail.results.length},optIn);
     return reply({...info,...delivery},existing?200:201);
   }
  }catch{return reply({},503)}

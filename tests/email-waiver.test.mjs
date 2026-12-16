@@ -1,5 +1,7 @@
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
+import {waiverPdf} from '../lib/waiver-pdf.js';
+import {validName} from '../lib/names.js';
 import assert from 'node:assert/strict';
 import {onRequestPost} from '../functions/api/waiver.js';
 import {onRequest} from '../functions/api/checkin.js';
@@ -35,6 +37,12 @@ const sign=async(params,override=env)=>{
  return {status:res.status,...await res.json()};
 };
 assert.equal((await sign({email:'09123456789'})).status,400);
+for(const signer of ['Mika1 Santos','1234','Mika@Santos','<Mika>','---']){
+ assert.equal((await sign({signer})).status,400);
+}
+assert.equal((await sign({role:'guardian',child:'Child5'})).status,400);
+for(const name of ['María José Peña','D’Angelo Reyes','Anne-Marie Santos','Juan dela Cruz Jr.','李明'])assert.ok(validName(name));
+
 for(const fields of [{_honey:'spam'},{'cf-turnstile-response':''},{'cf-turnstile-response':'contact'},{'cf-turnstile-response':'bad'}]){
  assert.equal((await sign(fields)).status,403);
 }
@@ -45,7 +53,14 @@ assert.equal(calls[0].body.to[0].email,'mika@example.test');
 assert.match(calls[0].body.subject,/Welcome to Pondview/);
 assert.match(calls[0].body.htmlContent,/Your first visit/);
 assert.ok(calls[0].body.attachment[0].content);
-assert.match(Buffer.from(calls[0].body.attachment[0].content,'base64').toString(),/Signed electronically by: Mika Santos/);
+const attachment=calls[0].body.attachment[0];
+assert.equal(attachment.name,'Pondview-waiver-'+result.receipt+'.pdf');
+const firstPdf=Buffer.from(attachment.content,'base64');
+assert.equal(firstPdf.subarray(0,8).toString(),'%PDF-1.4');
+const firstRecord=sql.prepare('SELECT * FROM waivers WHERE receipt=?').get(result.receipt);
+assert.deepEqual(firstPdf,Buffer.from(waiverPdf(firstRecord)));
+
+await new Promise(resolve=>setTimeout(resolve,5));
 const renew=await sign({email:'mika@example.test',marketing:'on'});
 assert.equal(renew.status,200);assert.equal(renew.receipt,result.receipt);assert.equal(renew.renewed,true);
 assert.equal(calls.length,3);assert.match(calls[1].body.subject,/Waiver renewed/);assert.doesNotMatch(calls[1].body.htmlContent,/Your first visit/);assert.match(calls[2].url,/doubleOptinConfirmation$/);
@@ -59,7 +74,23 @@ assert.equal((await sign({signer:'No Config',email:'unconfigured@example.test'},
 globalThis.fetch=async(url,opts)=>url.endsWith('/siteverify')?verifyToken(opts):new Response('{}',{status:429});
 assert.equal((await sign({signer:'Delivery Failure',email:'fail@example.test'})).emailStatus,'failed');
 const request=new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Origin:'https://pondviewpb.com',Authorization:'Basic '+btoa('staff:test-only')},body:new URLSearchParams({q:'MIKA@example.test'})});
-const response=await onRequest({request,env});assert.equal(response.status,200);assert.match(await response.text(),/Mika Santos/);
+const response=await onRequest({request,env});assert.equal(response.status,200);const deskHtml=await response.text();
+assert.match(deskHtml,/Mika Santos/);assert.match(deskHtml,/View PDF/);
+const desk=async (data,auth=true)=>onRequest({env,request:new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Origin:'https://pondviewpb.com',...(auth?{Authorization:'Basic '+btoa('staff:test-only')}:{})},body:new URLSearchParams(data)})});
+const list=await desk({list:'current'});assert.match(await list.text(),/View PDF/);
+const latestRecord=sql.prepare('SELECT * FROM waivers WHERE receipt=?').get(result.receipt);
+const pdfRequest={action:'pdf',id:result.receipt,stamp:latestRecord.signed_at};
+assert.equal((await desk(pdfRequest,false)).status,401);
+const pdfResponse=await desk(pdfRequest);
+assert.equal(pdfResponse.status,200);
+assert.equal(pdfResponse.headers.get('Content-Type'),'application/pdf');
+assert.match(pdfResponse.headers.get('Cache-Control'),/no-store/);
+assert.deepEqual(Buffer.from(await pdfResponse.arrayBuffer()),Buffer.from(calls[1].body.attachment[0].content,'base64'));
+const archived=await desk({...pdfRequest,stamp:firstRecord.signed_at});
+assert.deepEqual(Buffer.from(await archived.arrayBuffer()),firstPdf);
+assert.equal((await desk({...pdfRequest,stamp:'not-a-record'})).status,404);
+const legacy=await desk({action:'pdf',id:'PV1001',stamp:'2026-12-11T12:00:00Z'});assert.equal(legacy.status,200);assert.equal(legacy.headers.get('Content-Type'),'application/pdf');
+
 console.log('Migration, validation, renewal/history, family records, receipt attachment, optional confirmation, missing config, provider failure, staff email search: PASS');
 
 const {onRequestPost:contact}=await import('../functions/api/contact.js');
