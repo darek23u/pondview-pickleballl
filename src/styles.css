@@ -155,5 +155,6 @@ a,button{transition:color .18s ease,background-color .18s ease,border-color .18s
 .opening-banner-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-block:15px;font-size:17px;line-height:1.5}
 .opening-banner strong{color:#dc5d56;font-size:24px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
 .opening-banner time{font-weight:500;color:#dc5d56}
+@media(min-width:601px){.opening-banner{background:#181e16}}
 @media(max-width:600px){.opening-banner-inner{font-size:16px}.opening-banner strong{font-size:22px}}
 @media print{.opening-banner{display:none}}
