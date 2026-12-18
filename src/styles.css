@@ -152,9 +152,8 @@ a,button{transition:color .18s ease,background-color .18s ease,border-color .18s
 
 /* Temporary grand opening announcement */
 .opening-banner{background:#22291f;border-bottom:1px solid #d9b36570;color:var(--foreground);text-align:center}
-.opening-banner-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;padding-block:15px;font-size:17px;line-height:1.5}
-.opening-banner strong{color:#ff7770;font-size:24px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.opening-banner time{font-weight:500;color:#ff7770}
-.opening-banner-dot,.opening-banner-welcome{color:var(--gold)}
-@media(max-width:600px){.opening-banner-inner{flex-direction:column;gap:4px;padding-block:15px;font-size:16px}.opening-banner strong{font-size:22px}.opening-banner-welcome{display:block;font-size:15px}.opening-banner-dot{display:none}}
+.opening-banner-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-block:15px;font-size:17px;line-height:1.5}
+.opening-banner strong{color:#dc5d56;font-size:24px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.opening-banner time{font-weight:500;color:#dc5d56}
+@media(max-width:600px){.opening-banner-inner{font-size:16px}.opening-banner strong{font-size:22px}}
 @media print{.opening-banner{display:none}}
