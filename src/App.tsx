@@ -2,7 +2,11 @@ import { useEffect } from 'react';
 import { ShowerHead, Toilet, CircleDot, ArrowUpRight } from 'lucide-react';
 import { Header, Footer, Photo, Palms, Awning, ScheduleButton } from './UI';
 import { InformationPage, titles } from './Pages';
+// Keep the announcement through opening day in Philippine time.
+const openingEnds = Date.parse('2026-12-21T00:00:00+08:00');
+function OpeningBanner(){return Date.now()<openingEnds?<aside className="opening-banner" aria-label="Grand opening announcement"><div className="wrap opening-banner-inner"><strong>Grand Opening</strong><span><time dateTime="2026-12-20">Sunday, December 20</time><span className="opening-banner-dot" aria-hidden="true"> · </span><span className="opening-banner-welcome">We can’t wait to welcome you courtside!</span></span></div></aside>:null;}
 function Home(){return <>
+ <OpeningBanner/>
  <section className="hero"><div className="hero-photo"><Photo src="/images/equipment.jpg" alt="Pickleball training equipment beside the pond at Pondview" fetchPriority="high"/></div><div className="hero-shade"/><div className="hero-copy wrap"><p className="eyebrow"><span/>IBA, ZAMBALES · PHILIPPINES</p><h1>Rally.<br/>Recharge.<br/><em>Repeat.</em></h1><p className="hero-description">Find your rhythm at Pondview.</p><div className="actions"><ScheduleButton/></div></div></section>
  <div className="amenity-strip"><span><ShowerHead/>On-site showers</span><span><Toilet/>Bathroom facilities</span><span><Awning/>Covered Courts</span><span><CircleDot/>Training equipment</span></div>
  <section className="home-discover wrap"><p className="eyebrow">MAKE YOURSELF AT HOME</p><div className="discover-grid">{[{href:'/play/',title:'Find your game',copy:'Court rentals, open play, and lessons.'},{href:'/coach/',title:'Meet the Coach',copy:'Get to know Coach Byron.'},{href:'/facility/',title:'Explore the facility',copy:'Court comforts and answers before your visit.'}].map(x=><a className="discover-card" key={x.href} href={x.href}><h2>{x.title}</h2><p>{x.copy}</p><ArrowUpRight aria-hidden="true"/></a>)}</div></section>
