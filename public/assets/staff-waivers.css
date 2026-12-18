@@ -43,3 +43,19 @@ button.pdf-view{color:#1a1b14;background:#dec383;border-color:#dec383}
 button.pdf-view:hover{background:#bfa362}
 footer{border-top:1px solid #394035;color:#d5d7ca;padding:1rem 0;text-align:center;font-size:.8rem}
 @media(max-width:650px){body{padding:1rem}td,th{padding:.75rem .65rem}table{min-width:59rem}.scroll{overscroll-behavior-x:contain}}
+
+.desk-links{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.desk-links form{margin:0}
+.marketing-nav{margin-bottom:1rem}
+.marketing-count{font-size:1.05rem;color:#eacb82}
+.marketing-count strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.marketing-note{color:#d5d7ca;max-width:75ch}
+.marketing-table{min-width:42rem}
+.marketing-table th:nth-child(1){width:23%}
+.marketing-table th:nth-child(2){width:33%}
+.marketing-table th:nth-child(3){width:20%}
+.marketing-table th:nth-child(4){width:24%}
+.marketing-table td:last-child{white-space:normal}
+.marketing-status{display:inline-block;border:1px solid #665c3b;border-radius:1rem;padding:.25rem .65rem;color:#eacb82;background:#353023;font-size:.85rem}
+.marketing-status.subscribed{color:#c9e8b9;border-color:#557342;background:#263822}
+.marketing-status.blocked{color:#ffc2b8;border-color:#935d53;background:#34211e}

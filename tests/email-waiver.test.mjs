@@ -93,6 +93,46 @@ const legacy=await desk({action:'pdf',id:'PV1001',stamp:'2026-12-11T12:00:00Z'})
 
 console.log('Migration, validation, renewal/history, family records, receipt attachment, optional confirmation, missing config, provider failure, staff email search: PASS');
 
+// Mailing list requests are private and never assumed to be confirmed subscribers.
+const noAuth=await desk({list:'marketing'},false);
+assert.equal(noAuth.status,401);
+assert.doesNotMatch(await noAuth.text(),/mika@example.test/);
+const crossOrigin=await onRequest({env,request:new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Authorization:'Basic '+btoa('staff:test-only'),Origin:'https://example.test'},body:new URLSearchParams({list:'marketing'})})});
+assert.equal(crossOrigin.status,403);
+const requests=await desk({list:'marketing'});
+const requestsHTML=await requests.text();
+assert.equal(requests.status,200);
+assert.match(requests.headers.get('Cache-Control'),/no-store/);
+assert.match(requestsHTML,/1<\/strong> unique email opt-in requests/);
+assert.match(requestsHTML,/Mika Santos/);
+assert.match(requestsHTML,/mika@example.test/);
+assert.match(requestsHTML,/>Requested<\/span>/);
+assert.doesNotMatch(requestsHTML,/existing@example.test/);
+assert.equal((await desk({list:'marketing',offset:'-1'})).status,400);
+
+globalThis.fetch=async(url,opts)=>{
+ assert.equal(opts.method,'GET');
+ assert.match(url,/\/contacts\/lists\/123\/contacts\?limit=50&offset=0$/);
+ assert.equal(opts.headers['api-key'],'mock');
+ return Response.json({count:3,contacts:[
+  {email:'MIKA@example.test',emailBlacklisted:false},
+  {email:'blocked@example.test',emailBlacklisted:true},
+  {email:'unknown@example.test'}
+ ]});
+};
+const live=await desk({list:'brevo'});const liveHTML=await live.text();
+assert.match(liveHTML,/Mika Santos/);
+assert.match(liveHTML,/>On mailing list<\/span>/);
+assert.match(liveHTML,/>Email blocked<\/span>/);
+assert.match(liveHTML,/>Status unknown<\/span>/);
+assert.match(liveHTML,/3<\/strong> contacts on the Brevo list/);
+assert.doesNotMatch(liveHTML,/api-key|test-only/);
+globalThis.fetch=async()=>new Response('{}',{status:403});
+assert.match(await (await desk({list:'brevo'})).text(),/could not be loaded/);
+const missingConfig=await onRequest({env:{...env,BREVO_MARKETING_LIST_ID:undefined},request:new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Authorization:'Basic '+btoa('staff:test-only'),Origin:'https://pondviewpb.com'},body:new URLSearchParams({list:'brevo'})})});
+assert.match(await missingConfig.text(),/not configured/);
+console.log('Staff subscriber privacy, request history, live list status and fallback: PASS');
+
 const {onRequestPost:contact}=await import('../functions/api/contact.js');
 const origin='https://pondviewpb.com';
 const inquiry=async token=>contact({env,request:new Request(origin+'/api/contact',{

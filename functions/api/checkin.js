@@ -4,6 +4,7 @@ import {allow} from '../../lib/guard.js';
 import {dates,expirySQL} from '../../lib/validity.js';
 import {ensureEmailSchema} from '../../lib/email-schema.js';
 import agreement from '../../lib/agreement.js';
+import {marketingView,subscribersButton} from '../../lib/marketing-desk.js';
 // An authenticated form; player details never appear in URLs or shared caches.
 export async function onRequest({request,env}){
  // Keep Cloudflare from replacing staff-only emails with links that require a script.
@@ -30,10 +31,16 @@ export async function onRequest({request,env}){
  const actions=r=>'<div class="record-actions">'+pdfButton(r)+removeButton(r)+'</div>';
  const removeButton=r=>'<form method="post">'+identity(r)+'<button class="remove" name="action" value="review">Delete</button></form>';
  const listButton=(offset=0)=>'<form method="post"><input type="hidden" name="list" value="current"><input type="hidden" name="offset" value="'+offset+'"><button class="secondary">'+(offset?'Next 50':'Show all current waivers')+'</button></form>';
- const base='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/staff-waivers.css?v=spacing2"><title>Waiver desk | Pondview</title><header><small>PONDVIEW PICKLEBALL · STAFF</small><h1>Waiver desk</h1></header><main><section><form method="post"><label for="q">Search waivers</label><div class="search"><input id="q" type="search" name="q" maxlength="254" placeholder="Name, code or email" required><button>Search</button></div></form>'+listButton()+'</section>';
+ const base='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/staff-waivers.css?v=marketing1"><title>Waiver desk | Pondview</title><header><small>PONDVIEW PICKLEBALL · STAFF</small><h1>Waiver desk</h1></header><main><section><form method="post"><label for="q">Search waivers</label><div class="search"><input id="q" type="search" name="q" maxlength="254" placeholder="Name, code or email" required><button>Search</button></div></form><div class="desk-links">'+listButton()+subscribersButton()+'</div></section>';
  if(request.method==='GET')return respond(base);
  if(request.method!=='POST'||!(request.headers.get('Origin')===new URL(request.url).origin || (['null',null].includes(request.headers.get('Origin')) && request.headers.get('Sec-Fetch-Site')==='same-origin')))return respond('Forbidden',403);
  const f=await request.formData(),q=String(f.get('q')||'').trim().toLowerCase();
+ if(['marketing','brevo'].includes(f.get('list'))){
+  const offset=Number(f.get('offset')||0);
+  if(!Number.isSafeInteger(offset)||offset<0)return respond('Invalid page',400);
+  try{return respond(base+await marketingView(env,f.get('list'),offset))}
+  catch{return respond(base+'<p role="status">Subscriber requests are temporarily unavailable.</p>',503)}
+ }
  const action=f.get('action');
  if(action==='pdf'){
   const id=String(f.get('id')||''),stamp=String(f.get('stamp')||'');
