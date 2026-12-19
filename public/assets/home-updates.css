@@ -1,1 +1,10 @@
-.hero-photo img{object-position:center center!important}.coach-page-grid .coach-cpr{font-size:14px;font-weight:700;letter-spacing:.2px;color:var(--gold)!important;margin:-10px 0 18px}
+.hero-photo img {
+  object-position: center center !important;
+}
+.coach-page-grid .coach-cpr {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--gold) !important;
+  margin: -10px 0 18px;
+}

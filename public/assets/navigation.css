@@ -1,11 +1,26 @@
 @media screen {
-  html { scroll-padding-top: 112px; }
-  header.header { position: sticky; top: 0; z-index: 50; }
+  html {
+    scroll-padding-top: 112px;
+  }
+  header.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
 }
 @media screen and (max-width: 1050px) {
-  header.header { max-height: 100dvh; overflow-y: auto; }
+  header.header {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
 }
 @media screen and (min-width: 1051px) and (max-width: 1240px) {
-  header.header { padding-inline: 3%; gap: 12px; }
-  header.header nav { font-size: 18px; gap: 16px; }
+  header.header {
+    padding-inline: 3%;
+    gap: 12px;
+  }
+  header.header nav {
+    font-size: 18px;
+    gap: 16px;
+  }
 }

@@ -1,8 +1,28 @@
 # Pondview Pickleball website
 
-Source and a ready-built `dist` folder for https://pondviewpb.com. The site uses React, TypeScript, Vite, and CSS. GitHub stores the project; Cloudflare Pages publishes the committed build.
+## Where to make changes
+
+Edit the source on GitHub. Cloudflare builds the site from `main`. Ignore `dist/` and the old top-level `App.tsx`, `main.tsx`, and `styles.css` copies.
+
+| To change | Edit |
+| --- | --- |
+| Social links, email addresses, contact reasons, map, navigation and page titles | [lib/site.js](lib/site.js) |
+| FAQ answers and Code of Conduct | [src/content.ts](src/content.ts) |
+| Homepage and opening announcement | [src/App.tsx](src/App.tsx) |
+| Play, Coach, Facility, About, Contact and Privacy | [src/Pages.tsx](src/Pages.tsx) |
+| Shared header, footer and icons | [src/UI.tsx](src/UI.tsx) |
+| Layout, colors and fonts | [src/styles.css](src/styles.css) |
+| Waiver form, styles and confirmation | [waiver/index.html](waiver/index.html), [waiver/waiver.css](waiver/waiver.css), [waiver/sign.js](waiver/sign.js) |
+| Staff desk and subscriber table | [functions/api/checkin.js](functions/api/checkin.js), [lib/marketing-desk.js](lib/marketing-desk.js) |
+| Brevo lists and promotion cutoff | [lib/mailing.js](lib/mailing.js) |
+| Receipt emails and PDFs | [lib/email.js](lib/email.js), [lib/waiver-pdf.js](lib/waiver-pdf.js) |
+
+Example: change only the quoted URL after `INSTAGRAM` in `lib/site.js`. The next build updates the React footer and standalone waiver. Existing campaigns in Brevo are separate.
 
 ## Pages
+
+- `/waiver/` — electronic participation agreement.
+- `/privacy/` — privacy notice.
 
 - `/` — compact homepage with the main scheduling link, page cards, Our Story, and the supplied Pondview banner.
 - `/play/` — court rentals, open play, lessons and coaching.
@@ -13,21 +33,11 @@ Source and a ready-built `dist` folder for https://pondviewpb.com. The site uses
 - `/code-of-conduct/` — club rules, with Safety first given priority.
 - `/thank-you/` — return page after a successful form submission.
 
-Header sections use internal page links. Facebook, Reclub, the certificate, and other external links open in a new tab. Instagram remains a clearly labeled placeholder. Reclub is the court scheduler. The site keeps the round Pondview logo, dark and gold theme, mobile hamburger menu, and decorative palms.
+Header sections use internal page links. Facebook, Reclub, the certificate, and other external links open in a new tab. Instagram links to the Instagram homepage. Reclub is the court scheduler. The site keeps the round Pondview logo, dark and gold theme, mobile hamburger menu, and decorative palms.
 
-## Contact form: one-time activation required
+## Contact form
 
-The Submit button sends the form to FormSubmit for email delivery to `contact@pondviewpb.com`. It does not open the visitor's email app. The footer displays icon-only links for Facebook, Instagram (coming soon), and Reclub. Email remains available on the Contact page.
-
-Before sharing the form with customers:
-
-1. Open https://pondviewpb.com/contact/ and submit a test inquiry using an email address you control. Complete the provider's verification if requested.
-2. Check the inbox that receives mail forwarded from `contact@pondviewpb.com`, including spam. Open the FormSubmit activation email and confirm the address.
-3. Submit another test inquiry and confirm that it arrives. Delivery is not verified until this step succeeds.
-
-The form includes name, email, contact reason, and message, a honeypot, and the provider's default spam verification. FormSubmit processes these fields. The contact reasons are Media Inquiry, Donation / Sponsorship Request, Partnership, Questions, and Concerns. After a successful submission, the provider redirects the visitor to this site's `/thank-you/` page. FormSubmit is an external service; delivery and availability depend on that service and the recipient's mail routing.
-
-Official setup and activation documentation: https://formsubmit.co/ and https://formsubmit.co/help
+The form posts to `functions/api/contact.js`. Brevo delivers inquiries to CONTACT_EMAIL. Keep the Turnstile site key in VITE_TURNSTILE_SITE_KEY and secrets in Cloudflare settings.
 
 ## Cloudflare Pages settings
 
@@ -42,24 +52,6 @@ Cloudflare rebuilds the site from source on deployment. Waiver email and databas
 
 ## Local development and future edits
 
-Use Node 22.12 or newer:
+Use Node 24 for tests (built-in SQLite). Run `npm ci` and `npm run dev` to edit React pages. Use `npm run format` to apply the shared style and `npm run format:check` to check it without writing. Run `npm test` before publishing.
 
-```sh
-npm install
-npm run dev
-npx tsc --noEmit
-npm run build
-npm run preview
-```
-
-`src/App.tsx` holds the homepage and route selection. `src/Pages.tsx` holds the other pages. `src/UI.tsx` holds the shared navigation, footer, icons, and scheduling links. Styles are in `src/styles.css`; original assets are in `public/images/`.
-
-`scripts/postbuild.mjs` creates a directory index for each internal page so direct links and refreshes work with the static deployment. The project targets a root domain or Cloudflare Pages hostname, not a GitHub Pages repository subpath.
-
-## Content still to confirm
-
-Locker availability and rental and lesson prices remain placeholders. Supply the Instagram URL when it is ready. The certificate is the owner's supplied image and retains its watermark. Keep certification details and the linked image current when renewed.
-
-The Reclub wordmark and peace-hand icon use official SVG shapes, tinted to the site palette with CSS masks. The footer uses icon-only social links with accessible labels. The owner’s supplied club artwork is displayed at the bottom of the homepage.
-
-Clickable links and buttons use a dark gold hover state. On desktop, the main navigation uses larger type and the Reclub wordmark is scaled to sit cleanly with the scheduling text.
+Set VITE_TURNSTILE_SITE_KEY for the build. Run `npm run build` and `npm run preview` to inspect the generated waiver and other static pages. Vite preview does not run Cloudflare Functions. Check the Cloudflare Pages deployment on the commit before checking the live site.
