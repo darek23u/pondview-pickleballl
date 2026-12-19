@@ -22,7 +22,7 @@ await ensureEmailSchema(db);await ensureEmailSchema(db);
 assert.equal(sql.prepare("select email,agreement from waivers where receipt='PV1001'").get().email,'');
 assert.equal(sql.prepare("select agreement from waivers where receipt='PV1001'").get().agreement,'original snapshot');
 assert.equal(sql.prepare("select email from waivers where receipt='PV1002'").get().email,'existing@example.test');
-const env={WAIVERS:db,TURNSTILE_SECRET_KEY:'test',CHECKIN_PASSWORD:'test-only',BREVO_API_KEY:'mock',BREVO_MARKETING_LIST_ID:'123',BREVO_DOI_TEMPLATE_ID:'456'};
+const env={WAIVERS:db,TURNSTILE_SECRET_KEY:'test',CHECKIN_PASSWORD:'test-only',BREVO_API_KEY:'mock',BREVO_MARKETING_LIST_ID:'123'};
 const calls=[];
 function verifyToken(opts){
  const token=JSON.parse(opts.body).response;
@@ -30,6 +30,7 @@ function verifyToken(opts){
 }
 globalThis.fetch=async(url,opts)=>{
  if(url.endsWith('/siteverify'))return verifyToken(opts);
+ if(!opts.body)return new Response(null,{status:404});
  calls.push({url,body:JSON.parse(opts.body)});return new Response('{}',{status:201})};
 const base={'cf-turnstile-response':'waiver',version:agreement.version,role:'adult',signer:'Mika Santos',email:'MIKA@example.test',accept:'on'};
 const sign=async(params,override=env)=>{
@@ -63,7 +64,7 @@ assert.deepEqual(firstPdf,Buffer.from(waiverPdf(firstRecord)));
 await new Promise(resolve=>setTimeout(resolve,5));
 const renew=await sign({email:'mika@example.test',marketing:'on'});
 assert.equal(renew.status,200);assert.equal(renew.receipt,result.receipt);assert.equal(renew.renewed,true);
-assert.equal(calls.length,3);assert.match(calls[1].body.subject,/Waiver renewed/);assert.doesNotMatch(calls[1].body.htmlContent,/Your first visit/);assert.match(calls[2].url,/doubleOptinConfirmation$/);
+assert.equal(calls.length,3);assert.match(calls[1].body.subject,/Waiver renewed/);assert.doesNotMatch(calls[1].body.htmlContent,/Your first visit/);assert.ok(calls[2].url.endsWith('/contacts'));assert.deepEqual(calls[2].body.listIds,[123]);
 assert.equal(sql.prepare('select count(*) n from waiver_signings').get().n,1);
 assert.equal(sql.prepare('select count(*) n from marketing_requests').get().n,1);
 const child=await sign({role:'guardian',child:'Other Player'});
@@ -129,7 +130,7 @@ assert.match(liveHTML,/3<\/strong> contacts on the Brevo list/);
 assert.doesNotMatch(liveHTML,/api-key|test-only/);
 globalThis.fetch=async()=>new Response('{}',{status:403});
 assert.match(await (await desk({list:'brevo'})).text(),/could not be loaded/);
-const missingConfig=await onRequest({env:{...env,BREVO_MARKETING_LIST_ID:undefined},request:new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Authorization:'Basic '+btoa('staff:test-only'),Origin:'https://pondviewpb.com'},body:new URLSearchParams({list:'brevo'})})});
+const missingConfig=await onRequest({env:{...env,BREVO_API_KEY:undefined},request:new Request('https://pondviewpb.com/api/checkin',{method:'POST',headers:{Authorization:'Basic '+btoa('staff:test-only'),Origin:'https://pondviewpb.com'},body:new URLSearchParams({list:'brevo'})})});
 assert.match(await missingConfig.text(),/not configured/);
 console.log('Staff subscriber privacy, request history, live list status and fallback: PASS');
 

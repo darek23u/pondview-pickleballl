@@ -36,8 +36,8 @@ export async function onRequestPost({request,env}){
   const existing=updated.results[0],record=existing||inserted.results[0];
   if(record){
     const info={receipt:record.receipt,renewed:!!existing,...dates(signed)};
-    const optIn=d.marketing==='on';
-    if(optIn)await db.prepare('INSERT INTO marketing_requests(email,requested_at,consent) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET requested_at=excluded.requested_at,consent=excluded.consent').bind(email,signed,marketingConsent).run().catch(()=>{});
+    let optIn=d.marketing==='on';
+    if(optIn)await db.prepare('INSERT INTO marketing_requests(email,requested_at,consent) VALUES (?,?,?) ON CONFLICT(email) DO UPDATE SET requested_at=excluded.requested_at,consent=excluded.consent').bind(email,signed,marketingConsent).run().catch(()=>{optIn=false});
     const delivery=await sendSigningEmails(env,{...info,signed_at:signed,version:agreement.version,participant,signer,role:d.role,email,agreement,firstVisit:!previousEmail.results.length},optIn);
     return reply({...info,...delivery},existing?200:201);
   }

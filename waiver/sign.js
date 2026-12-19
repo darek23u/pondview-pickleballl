@@ -19,7 +19,7 @@ try {
     b.disabled=false;
     return;
   }
-  const promotions = data.get('marketing') === 'on';
+  const requested = data.get('marketing') === 'on';
   const r = await fetch('/api/waiver', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -29,7 +29,8 @@ try {
   if (r.status === 429) throw Error('Too many submissions. Please wait ten minutes or ask staff for help.');
   if (!r.ok) throw Error(r.status === 409 ? 'The agreement has changed. Reload and review it before signing.' :
     r.status === 400 ? 'Use letters and normal name punctuation, and enter a valid email address.' : 'Could not confirm your submission. Please ask staff for help.');
-  const {receipt, renewed, emailStatus} = await r.json();
+  const {receipt, renewed, emailStatus, marketingStatus} = await r.json();
+  const promotions = requested && marketingStatus === 'subscribed';
   if (!receipt) throw Error('No confirmation received. Please ask staff.');
 
   f.reset();
@@ -49,5 +50,6 @@ try {
     : `${status} ${code}`;
   const secondLine = promotions ? `${code} ${email}` : email;
   out.replaceChildren(firstLine, document.createElement('br'), secondLine);
+  if(requested && !promotions) out.append(document.createElement('br'), 'Your subscription could not be confirmed.');
 }
 catch(err){out.textContent=err.message;b.disabled=false;window.turnstile?.reset()}};
