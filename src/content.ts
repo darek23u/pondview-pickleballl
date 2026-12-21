@@ -12,9 +12,9 @@ export const courtRates = {
   openPlay: {
     text: 'Share the court with other players.',
     rows: [
-      ['6 AM–12 noon', '₱100'],
-      ['12 noon–6 PM', '₱120'],
-      ['6 PM–10 PM', '₱150'],
+      ['6 AM–12 noon', '₱100 / hr'],
+      ['12 noon–6 PM', '₱120 / hr'],
+      ['6 PM–10 PM', '₱150 / hr'],
     ],
   },
 } as const;
