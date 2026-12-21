@@ -2252,3 +2252,44 @@ button {
     display: none;
   }
 }
+
+/* Play page: keep prices aligned even on narrow phones. */
+.page-main .court-hours {
+  color: var(--gold);
+  font-weight: 600;
+}
+.court-prices {
+  margin: 12px 0 20px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.court-prices > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid #3b4531;
+}
+.court-prices dd {
+  margin: 0 0 0 auto;
+  color: var(--gold);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.play-card .court-promo {
+  border-left: 2px solid var(--gold);
+  padding: 6px 0 6px 12px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .page-main .play-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-main .play-card:last-child {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+}

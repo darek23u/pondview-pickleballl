@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { rules, faq } from './content';
+import { rules, faq, courtHours, courtRates } from './content';
 import {
   RECLUB,
   FACEBOOK,
@@ -24,18 +24,17 @@ function Play() {
         <em>of play.</em>
       </h1>
       <p className="page-intro">
-        Bring your friends, meet a new doubles partner, or work on your next great rally.
+        <span className="court-hours">{courtHours}</span>
       </p>
       <div className="play-grid">
         {[
           {
             title: 'Court rentals',
-            text: 'Your court. Your crew. Make time for a few good games together.',
-            detail: 'Rental rates and inclusions coming soon.',
+            ...courtRates.rentals,
           },
           {
             title: 'Open play',
-            text: 'Meet other players and share the court.',
+            ...courtRates.openPlay,
             detail: 'Check Reclub for posted sessions and player limits.',
           },
           {
@@ -47,8 +46,19 @@ function Play() {
           <article className="play-card" key={x.title}>
             <h2>{x.title}</h2>
             <p>{x.text}</p>
+            {'rows' in x && (
+              <dl className="court-prices">
+                {x.rows.map(([time, price]) => (
+                  <div key={time}>
+                    <dt>{time}</dt>
+                    <dd>{price}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {'promo' in x && <p className="court-promo">{x.promo}</p>}
             <div className="card-bottom">
-              <small>{x.detail}</small>
+              {'detail' in x && <small>{x.detail}</small>}
               {x.title === 'Lessons and coaching' ? (
                 <a className="text-link" href="/coach/">
                   Meet the Coach

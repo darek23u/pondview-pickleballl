@@ -1,3 +1,24 @@
+// Daily hours and prices shown on Play and in the facility FAQ.
+export const courtHours = 'Monday–Sunday · 6 AM–10 PM';
+export const courtRates = {
+  rentals: {
+    text: 'Rates per court',
+    rows: [
+      ['6 AM–12 noon', '₱300'],
+      ['12 noon–10 PM', '₱500 / hr'],
+    ],
+    promo: '3-hour promo: ₱1,200 between noon and 10 PM.',
+  },
+  openPlay: {
+    text: 'Share the court with other players.',
+    rows: [
+      ['6 AM–12 noon', '₱100'],
+      ['12 noon–6 PM', '₱120'],
+      ['6 PM–10 PM', '₱150'],
+    ],
+  },
+} as const;
+
 // Each row: heading, text, optional link to the skill matrix.
 export const rules: [string, string, boolean?][] = [
   [
@@ -45,6 +66,7 @@ export const rules: [string, string, boolean?][] = [
   ],
 ];
 export const faq: [string, string, boolean?][] = [
+  ['What are your opening hours?', courtHours],
   [
     'I’m new to pickleball. Can I learn at Pondview?',
     'Beginners are welcome! Coach Byron is RPO Pickleball Level 1 Certified. Check Reclub for posted sessions, or contact us about learning the basics.',
