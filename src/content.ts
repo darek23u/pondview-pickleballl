@@ -17,6 +17,16 @@ export const courtRates = {
       ['6 PM–10 PM', '₱150 / hr'],
     ],
   },
+  coaching: {
+    text: 'Hourly rates are for the whole group, up to 4 students.',
+    rows: [
+      ['Private (1-on-1)', '₱1,000 / hr'],
+      ['2 students', '₱500 / hr'],
+      ['3 students', '₱850 / hr'],
+      ['4 students', '₱1,000 / hr'],
+    ],
+    detail: 'Coach Byron is RPO Pickleball Level 1 Certified.',
+  },
 } as const;
 
 // Each row: heading, text, optional link to the skill matrix.

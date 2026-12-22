@@ -39,8 +39,7 @@ function Play() {
           },
           {
             title: 'Lessons and coaching',
-            text: 'Build your confidence with Coach Byron, RPO Pickleball Level 1 Certified.',
-            detail: 'Lesson formats and rates coming soon.',
+            ...courtRates.coaching,
           },
         ].map((x) => (
           <article className="play-card" key={x.title}>
@@ -48,9 +47,9 @@ function Play() {
             <p>{x.text}</p>
             {'rows' in x && (
               <dl className="court-prices">
-                {x.rows.map(([time, price]) => (
-                  <div key={time}>
-                    <dt>{time}</dt>
+                {x.rows.map(([label, price]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
                     <dd>{price}</dd>
                   </div>
                 ))}
