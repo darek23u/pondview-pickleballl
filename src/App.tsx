@@ -23,8 +23,8 @@ function Home() {
       <section className="hero">
         <div className="hero-photo">
           <Photo
-            src="/images/equipment.jpg"
-            alt="Pickleball training equipment beside the pond at Pondview"
+            src="/images/pondside-terrace.webp"
+            alt="Shaded courtside table surrounded by flowers overlooking the pond at Pondview"
             fetchPriority="high"
           />
         </div>

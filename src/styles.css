@@ -155,7 +155,7 @@ img {
 }
 .hero-photo {
   position: absolute;
-  inset: 0 0 0 37%;
+  inset: 0 0 0 26%;
   z-index: -3;
   overflow: hidden;
 }
@@ -170,7 +170,7 @@ img {
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, #101310 9%, #101310f2 28%, #10131050 63%, #10131020),
+    linear-gradient(90deg, #101310 26%, #101310ed 35%, #101310ac 46%, #10131030 65%, #1013100d 85%),
     linear-gradient(0deg, #101310 0%, transparent 30%);
 }
 .hero-copy {
@@ -784,7 +784,8 @@ footer .brand img {
   }
   .hero-shade {
     background:
-      linear-gradient(90deg, #101310eb, #10131065), linear-gradient(0deg, #101310, transparent 60%);
+      linear-gradient(90deg, #101310ed, #101310ab 57%, #10131038),
+      linear-gradient(0deg, #101310, transparent 42%);
   }
   .hero-copy {
     padding-top: 55px;
