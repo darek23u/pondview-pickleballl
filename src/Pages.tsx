@@ -78,6 +78,15 @@ function Play() {
         </div>
         <ScheduleButton />
       </div>
+      <figure className="class-photo">
+        <Photo
+          src="/images/play-courts.webp"
+          width={1536}
+          height={1022}
+          alt="Courtside view of Pondview’s two blue pickleball courts under the arched canopy"
+          loading="lazy"
+        />
+      </figure>
     </>
   );
 }
