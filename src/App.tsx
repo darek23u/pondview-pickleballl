@@ -122,9 +122,9 @@ function Home() {
       </section>
       <figure className="home-banner wrap">
         <Photo
-          src="/images/covered-courts.webp"
+          src="/images/facility-courts.webp"
           width={2048}
-          height={1228}
+          height={1338}
           alt="Two blue pickleball courts under the arched roof at Pondview"
           loading="lazy"
         />
