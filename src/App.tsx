@@ -92,10 +92,10 @@ function Home() {
       <section className="home-story wrap" id="our-story" aria-labelledby="story-title">
         <figure className="story-photo">
           <Photo
-            src="/images/team.jpg"
-            width={1074}
-            height={1018}
-            alt="The Pondview team together at RPO training"
+            src="/images/our-story.jpg"
+            width={2048}
+            height={1536}
+            alt="Five people posing between the nets at Pondview Pickleball"
             loading="lazy"
           />
         </figure>
@@ -122,13 +122,12 @@ function Home() {
       </section>
       <figure className="home-banner wrap">
         <Photo
-          src="/images/wallpaper.jpg"
-          width={1730}
-          height={909}
-          alt="Pondview Pickleball club artwork with a covered court beside a pond, palms, and the words Rally, Recharge, Repeat"
+          src="/images/covered-courts.webp"
+          width={2048}
+          height={1228}
+          alt="Two blue pickleball courts under the arched roof at Pondview"
           loading="lazy"
         />
-        <figcaption>Pondview Pickleball · Club artwork</figcaption>
       </figure>
     </>
   );

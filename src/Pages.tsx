@@ -388,10 +388,10 @@ function About() {
       <div className="story-page-grid">
         <figure className="story-photo">
           <Photo
-            src="/images/team.jpg"
-            width={1074}
-            height={1018}
-            alt="The Pondview team together at RPO training"
+            src="/images/our-story.jpg"
+            width={2048}
+            height={1536}
+            alt="Five people posing between the nets at Pondview Pickleball"
           />
         </figure>
         <div className="story">
