@@ -178,8 +178,8 @@ function Facility() {
       <div className="facility-grid">
         <figure className="equipment-photo">
           <Photo
-            src="/images/equipment.jpg"
-            alt="Practice balls, training targets, paddles, net, and dink board at Pondview"
+            src="/images/facility-courts.webp"
+            alt="Two covered pickleball courts with shaded seating beyond the nets at Pondview"
           />
         </figure>
         <div className="amenities">
