@@ -80,10 +80,10 @@ function Play() {
       </div>
       <figure className="class-photo">
         <Photo
-          src="/images/play-courts.webp"
-          width={1536}
-          height={1022}
-          alt="Courtside view of Pondview’s two blue pickleball courts under the arched canopy"
+          src="/images/play-overview.webp"
+          width={1736}
+          height={1038}
+          alt="Front view of Pondview’s two blue pickleball courts under the arched canopy"
           loading="lazy"
         />
       </figure>
@@ -178,8 +178,8 @@ function Facility() {
       <div className="facility-grid">
         <figure className="equipment-photo">
           <Photo
-            src="/images/facility-courts.webp"
-            alt="Two covered pickleball courts with shaded seating beyond the nets at Pondview"
+            src="/images/play-courts.webp"
+            alt="Courtside view of Pondview’s blue courts and nets beneath the arched canopy"
           />
         </figure>
         <div className="amenities">
