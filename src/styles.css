@@ -2207,40 +2207,6 @@ button {
   }
 }
 
-/* Homepage holiday greeting */
-.christmas-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(4px, 1.5vw, 22px);
-  padding: 8px 0;
-  background:
-    radial-gradient(circle, #ffe29f 1px, transparent 2px) 0 0 / 87px 59px,
-    radial-gradient(circle, #ffffff80 1px, transparent 2px) 20px 10px / 63px 47px,
-    radial-gradient(ellipse at center, #18533f, #092c24);
-  border-bottom: 1px solid #d9b36580;
-}
-.christmas-banner strong {
-  color: #fff8df;
-  font: italic 900 clamp(18px, 6.3vw, 42px) / 1.2 Georgia, serif;
-  text-shadow: 0 3px #aa2e2e, 0 5px 4px #081d19;
-}
-.christmas-banner span {
-  color: #ffda75;
-}
-.christmas-ball {
-  width: clamp(42px, 13vw, 80px);
-  flex: none;
-}
-.christmas-ball:last-child {
-  transform: scaleX(-1);
-}
-@media print {
-  .christmas-banner {
-    display: none;
-  }
-}
-
 /* Play page: keep prices aligned even on narrow phones. */
 .page-main .court-hours {
   color: var(--gold);

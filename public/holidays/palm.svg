@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 92">
+  <path d="M12 83Q31 44 72 8" fill="none" stroke="#e9d9a2" stroke-width="3"/>
+  <g transform="translate(20 70) rotate(36)">
+  <path d="M0 0Q-18 -9 -20 -25Q-3 -20 0 0Q5 -16 24 -17Q18 -2 0 0" fill="#94b68b"/>
+  </g>
+  <g transform="translate(28 60) rotate(36)">
+  <path d="M0 0Q-18 -9 -20 -25Q-3 -20 0 0Q5 -16 24 -17Q18 -2 0 0" fill="#c9d7a0"/>
+  </g>
+  <g transform="translate(36 50) rotate(36)">
+  <path d="M0 0Q-18 -9 -20 -25Q-3 -20 0 0Q5 -16 24 -17Q18 -2 0 0" fill="#94b68b"/>
+  </g>
+  <g transform="translate(44 40) rotate(36)">
+  <path d="M0 0Q-18 -9 -20 -25Q-3 -20 0 0Q5 -16 24 -17Q18 -2 0 0" fill="#c9d7a0"/>
+  </g>
+  <g transform="translate(52 30) rotate(36)">
+  <path d="M0 0Q-18 -9 -20 -25Q-3 -20 0 0Q5 -16 24 -17Q18 -2 0 0" fill="#94b68b"/>
+  </g>
+  <g transform="translate(60 20) rotate(36)">
+  <path d="M0 0Q-18 -9 -20 -25Q-3 -20 0 0Q5 -16 24 -17Q18 -2 0 0" fill="#c9d7a0"/>
+  </g>
+</svg>

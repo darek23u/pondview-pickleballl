@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 92">
+  <g transform="rotate(0 45 43)">
+  <path stroke="#ff897b" stroke-width="4" stroke-linecap="round" d="M45 26V15"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(30 45 43)">
+  <path stroke="#ffcf59" stroke-width="4" stroke-linecap="round" d="M45 26V10"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(60 45 43)">
+  <path stroke="#ff897b" stroke-width="4" stroke-linecap="round" d="M45 26V15"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(90 45 43)">
+  <path stroke="#ffcf59" stroke-width="4" stroke-linecap="round" d="M45 26V10"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(120 45 43)">
+  <path stroke="#ff897b" stroke-width="4" stroke-linecap="round" d="M45 26V15"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(150 45 43)">
+  <path stroke="#ffcf59" stroke-width="4" stroke-linecap="round" d="M45 26V10"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(180 45 43)">
+  <path stroke="#ff897b" stroke-width="4" stroke-linecap="round" d="M45 26V15"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(210 45 43)">
+  <path stroke="#ffcf59" stroke-width="4" stroke-linecap="round" d="M45 26V10"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(240 45 43)">
+  <path stroke="#ff897b" stroke-width="4" stroke-linecap="round" d="M45 26V15"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(270 45 43)">
+  <path stroke="#ffcf59" stroke-width="4" stroke-linecap="round" d="M45 26V10"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(300 45 43)">
+  <path stroke="#ff897b" stroke-width="4" stroke-linecap="round" d="M45 26V15"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <g transform="rotate(330 45 43)">
+  <path stroke="#ffcf59" stroke-width="4" stroke-linecap="round" d="M45 26V10"/>
+  <circle cx="45" cy="4" r="2.5" fill="#ffedaa"/>
+  </g>
+  <path fill="#fff0bc" d="M45 27L49 39 61 43 49 47 45 59 41 47 29 43 41 39Z"/>
+</svg>

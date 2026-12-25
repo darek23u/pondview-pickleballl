@@ -1,3 +1,4 @@
+import { HolidayBanner } from './holidays/HolidayBanner';
 import { useEffect } from 'react';
 import { ShowerHead, Toilet, CircleDot, ArrowUpRight } from 'lucide-react';
 import { Header, Footer, Photo, Palms, Awning, ScheduleButton } from './UI';
@@ -5,55 +6,10 @@ import { InformationPage } from './Pages';
 import { titles as pageTitles } from '../lib/site.js';
 const titles: Record<string, string> = pageTitles;
 
-// December 18 through 30 every year, Philippine time (UTC+8).
-function isChristmasSeason(now = Date.now()) {
-  const local = new Date(now + 8 * 60 * 60 * 1000);
-  const day = local.getUTCDate();
-  return local.getUTCMonth() === 11 && day >= 18 && day <= 30;
-}
-
-function ChristmasBall() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 90 92" className="christmas-ball">
-      <g stroke="#102d24" strokeWidth="3" strokeLinejoin="round">
-        <circle cx="45" cy="55" r="31" fill="#efaa29" />
-        <circle cx="45" cy="52" r="29" fill="#ffda54" stroke="none" />
-        <path d="M17 37Q26 -4 54 8Q69 13 77 33L61 26L64 39Z" fill="#ed4942" />
-        <circle cx="78" cy="32" r="9" fill="#fff8de" />
-        <rect x="10" y="28" width="59" height="14" rx="7" fill="#fff8de" transform="rotate(-10 40 35)" />
-        <path d="M38 62Q45 72 53 61" fill="none" strokeLinecap="round" />
-      </g>
-      <g fill="#423321">
-        <ellipse cx="32" cy="55" rx="3.4" ry="5" />
-        <ellipse cx="57" cy="53" rx="3.4" ry="5" />
-      </g>
-      <g fill="#ad711b">
-        <ellipse cx="20" cy="54" rx="2" ry="5" />
-        <ellipse cx="68" cy="46" rx="2" ry="5" transform="rotate(-20 68 46)" />
-        <ellipse cx="33" cy="74" rx="5" ry="3" transform="rotate(25 33 74)" />
-        <ellipse cx="58" cy="72" rx="5" ry="3" transform="rotate(-25 58 72)" />
-      </g>
-      <path fill="#ff8970" d="M24 63a5 3 0 1 0 10 0a5 3 0 1 0-10 0M56 61a5 3 0 1 0 10 0a5 3 0 1 0-10 0" />
-      <path fill="#ffdc77" d="M8 7l2 7 6 2-6 2-2 7-2-7-6-2 6-2zM80 61l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" />
-    </svg>
-  );
-}
-
-function ChristmasBanner() {
-  if (!isChristmasSeason()) return null;
-  return (
-    <aside className="christmas-banner">
-      <ChristmasBall />
-      <strong>Merry <span>Christmas!</span></strong>
-      <ChristmasBall />
-    </aside>
-  );
-}
-
 function Home() {
   return (
     <>
-      <ChristmasBanner />
+      <HolidayBanner />
       <section className="hero">
         <div className="hero-photo">
           <Photo

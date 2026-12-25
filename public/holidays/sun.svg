@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 92">
+  <circle cx="45" cy="45" r="22" fill="#ffdb52"/>
+  <path transform="rotate(0 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(45 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(90 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(135 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(180 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(225 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(270 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+  <path transform="rotate(315 45 45)" d="M41 21L42 6L45 2L48 6L49 21ZM38 21L35 10L39 8L40 21ZM51 21L51 8L55 10L52 21Z" fill="#ffdb52"/>
+</svg>

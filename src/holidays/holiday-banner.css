@@ -1,0 +1,47 @@
+.holiday-banner {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: clamp(4px, 2vw, 30px);
+  padding: 10px 6px;
+  border-bottom: 1px solid #d9b36580;
+}
+.holiday-banner::before {
+  content: '';
+  position: absolute;
+  inset: 5px 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='12'%3E%3Cpath fill='%23ffdb81' d='M16 0Q16 6 21 6Q16 6 16 12Q16 6 11 6Q16 6 16 0'/%3E%3Ccircle cx='89' cy='5' r='1.6' fill='%23fff2cd'/%3E%3C/svg%3E") top repeat-x;
+
+}
+.holiday-banner img {
+  width: clamp(40px, 13vw, 80px);
+  height: auto;
+  flex: none;
+}
+.holiday-banner img:last-child {
+  transform: scaleX(-1);
+}
+.holiday-banner strong {
+  font: italic 900 clamp(16px, 5vw, 31px) / 1.15 Georgia, serif;
+  color: #fff7e3;
+  padding: 7px 0;
+}
+.holiday-banner span {
+  display: block;
+}
+@media (min-width: 701px) {
+  .holiday-banner .short-greeting {
+    font-size: clamp(32px, 4vw, 42px);
+  }
+  .holiday-banner .short-greeting span {
+    display: inline;
+  }
+}
+@media print {
+  .holiday-banner {
+    display: none;
+  }
+}

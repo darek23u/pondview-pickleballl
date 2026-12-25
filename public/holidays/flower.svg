@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 92">
+  <path d="M13 45Q42 46 45 79Q80 55 76 46Q53 48 45 67Z" fill="#8fcb82"/>
+  <g transform="translate(24 38)">
+  <ellipse transform="rotate(0)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(60)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(120)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(180)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(240)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(300)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <circle r="5" fill="#ffb534"/>
+  </g>
+  <g transform="translate(66 38)">
+  <ellipse transform="rotate(0)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(60)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(120)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(180)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(240)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <ellipse transform="rotate(300)" cy="-6" rx="4" ry="6" fill="#ffadb1"/>
+  <circle r="5" fill="#ffb534"/>
+  </g>
+  <g transform="translate(45 30) scale(1.7)">
+  <g transform="translate(0 0)">
+  <ellipse transform="rotate(0)" cy="-6" rx="4" ry="6" fill="#fff5de"/>
+  <ellipse transform="rotate(60)" cy="-6" rx="4" ry="6" fill="#fff5de"/>
+  <ellipse transform="rotate(120)" cy="-6" rx="4" ry="6" fill="#fff5de"/>
+  <ellipse transform="rotate(180)" cy="-6" rx="4" ry="6" fill="#fff5de"/>
+  <ellipse transform="rotate(240)" cy="-6" rx="4" ry="6" fill="#fff5de"/>
+  <ellipse transform="rotate(300)" cy="-6" rx="4" ry="6" fill="#fff5de"/>
+  <circle r="5" fill="#ffb534"/>
+  </g>
+  </g>
+</svg>
