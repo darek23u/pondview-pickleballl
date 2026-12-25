@@ -5,8 +5,12 @@ import { InformationPage } from './Pages';
 import { titles as pageTitles } from '../lib/site.js';
 const titles: Record<string, string> = pageTitles;
 
-// Keep the holiday greeting through Christmas weekend in the Philippines.
-const christmasEnds = Date.parse('2026-12-28T00:00:00+08:00');
+// December 18 through 30 every year, Philippine time (UTC+8).
+function isChristmasSeason(now = Date.now()) {
+  const local = new Date(now + 8 * 60 * 60 * 1000);
+  const day = local.getUTCDate();
+  return local.getUTCMonth() === 11 && day >= 18 && day <= 30;
+}
 
 function ChristmasBall() {
   return (
@@ -36,7 +40,7 @@ function ChristmasBall() {
 }
 
 function ChristmasBanner() {
-  if (Date.now() >= christmasEnds) return null;
+  if (!isChristmasSeason()) return null;
   return (
     <aside className="christmas-banner">
       <ChristmasBall />
