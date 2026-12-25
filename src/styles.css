@@ -2207,49 +2207,36 @@ button {
   }
 }
 
-/* Temporary grand opening announcement */
-.opening-banner {
-  background: #22291f;
-  border-bottom: 1px solid #d9b36570;
-  color: var(--foreground);
-  text-align: center;
-}
-.opening-banner-inner {
+/* Homepage holiday greeting */
+.christmas-banner {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding-block: 15px;
-  font-size: 17px;
-  line-height: 1.5;
+  gap: clamp(4px, 1.5vw, 22px);
+  padding: 8px 0;
+  background:
+    radial-gradient(circle, #ffe29f 1px, transparent 2px) 0 0 / 87px 59px,
+    radial-gradient(circle, #ffffff80 1px, transparent 2px) 20px 10px / 63px 47px,
+    radial-gradient(ellipse at center, #18533f, #092c24);
+  border-bottom: 1px solid #d9b36580;
 }
-.opening-banner strong {
-  color: #dc5d56;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+.christmas-banner strong {
+  color: #fff8df;
+  font: italic 900 clamp(18px, 6.3vw, 42px) / 1.2 Georgia, serif;
+  text-shadow: 0 3px #aa2e2e, 0 5px 4px #081d19;
 }
-.opening-banner time {
-  font-weight: 500;
-  color: #dc5d56;
+.christmas-banner span {
+  color: #ffda75;
 }
-@media (min-width: 601px) {
-  .opening-banner {
-    background: #181e16;
-  }
+.christmas-ball {
+  width: clamp(42px, 13vw, 80px);
+  flex: none;
 }
-@media (max-width: 600px) {
-  .opening-banner-inner {
-    font-size: 16px;
-  }
-  .opening-banner strong {
-    font-size: 22px;
-  }
+.christmas-ball:last-child {
+  transform: scaleX(-1);
 }
 @media print {
-  .opening-banner {
+  .christmas-banner {
     display: none;
   }
 }

@@ -4,22 +4,52 @@ import { Header, Footer, Photo, Palms, Awning, ScheduleButton } from './UI';
 import { InformationPage } from './Pages';
 import { titles as pageTitles } from '../lib/site.js';
 const titles: Record<string, string> = pageTitles;
-// Keep the announcement through opening day in Philippine time.
-const openingEnds = Date.parse('2026-12-21T00:00:00+08:00');
-function OpeningBanner() {
-  return Date.now() < openingEnds ? (
-    <aside className="opening-banner" aria-label="Grand opening announcement">
-      <div className="wrap opening-banner-inner">
-        <strong>Grand Opening</strong>
-        <time dateTime="2026-12-20">Sunday, December 20</time>
-      </div>
-    </aside>
-  ) : null;
+
+// Keep the holiday greeting through Christmas weekend in the Philippines.
+const christmasEnds = Date.parse('2026-12-28T00:00:00+08:00');
+
+function ChristmasBall() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 90 92" className="christmas-ball">
+      <g stroke="#102d24" strokeWidth="3" strokeLinejoin="round">
+        <circle cx="45" cy="55" r="31" fill="#efaa29" />
+        <circle cx="45" cy="52" r="29" fill="#ffda54" stroke="none" />
+        <path d="M17 37Q26 -4 54 8Q69 13 77 33L61 26L64 39Z" fill="#ed4942" />
+        <circle cx="78" cy="32" r="9" fill="#fff8de" />
+        <rect x="10" y="28" width="59" height="14" rx="7" fill="#fff8de" transform="rotate(-10 40 35)" />
+        <path d="M38 62Q45 72 53 61" fill="none" strokeLinecap="round" />
+      </g>
+      <g fill="#423321">
+        <ellipse cx="32" cy="55" rx="3.4" ry="5" />
+        <ellipse cx="57" cy="53" rx="3.4" ry="5" />
+      </g>
+      <g fill="#ad711b">
+        <ellipse cx="20" cy="54" rx="2" ry="5" />
+        <ellipse cx="68" cy="46" rx="2" ry="5" transform="rotate(-20 68 46)" />
+        <ellipse cx="33" cy="74" rx="5" ry="3" transform="rotate(25 33 74)" />
+        <ellipse cx="58" cy="72" rx="5" ry="3" transform="rotate(-25 58 72)" />
+      </g>
+      <path fill="#ff8970" d="M24 63a5 3 0 1 0 10 0a5 3 0 1 0-10 0M56 61a5 3 0 1 0 10 0a5 3 0 1 0-10 0" />
+      <path fill="#ffdc77" d="M8 7l2 7 6 2-6 2-2 7-2-7-6-2 6-2zM80 61l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" />
+    </svg>
+  );
 }
+
+function ChristmasBanner() {
+  if (Date.now() >= christmasEnds) return null;
+  return (
+    <aside className="christmas-banner">
+      <ChristmasBall />
+      <strong>Merry <span>Christmas!</span></strong>
+      <ChristmasBall />
+    </aside>
+  );
+}
+
 function Home() {
   return (
     <>
-      <OpeningBanner />
+      <ChristmasBanner />
       <section className="hero">
         <div className="hero-photo">
           <Photo
