@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="22" viewBox="0 0 160 22">
+  <path d="M0 1Q80 17 160 1" stroke="#071e18" stroke-width="2" fill="none"/>
+  <g transform="translate(16 4) rotate(12)">
+    <circle cy="6" r="7" fill="#ff6864" opacity=".14"/>
+    <rect x="-2" y="-1" width="4" height="5" rx="1" fill="#091f1b"/>
+    <ellipse cy="6" rx="3" ry="4" fill="#ff6864"/>
+    <ellipse cx="-1" cy="5" rx=".7" ry="1.4" fill="#fffad5"/>
+  </g>
+  <g transform="translate(48 8) rotate(6)">
+    <circle cy="6" r="7" fill="#ffe07a" opacity=".14"/>
+    <rect x="-2" y="-1" width="4" height="5" rx="1" fill="#091f1b"/>
+    <ellipse cy="6" rx="3" ry="4" fill="#ffe07a"/>
+    <ellipse cx="-1" cy="5" rx=".7" ry="1.4" fill="#fffad5"/>
+  </g>
+  <g transform="translate(80 9) rotate(0)">
+    <circle cy="6" r="7" fill="#79eac2" opacity=".14"/>
+    <rect x="-2" y="-1" width="4" height="5" rx="1" fill="#091f1b"/>
+    <ellipse cy="6" rx="3" ry="4" fill="#79eac2"/>
+    <ellipse cx="-1" cy="5" rx=".7" ry="1.4" fill="#fffad5"/>
+  </g>
+  <g transform="translate(112 8) rotate(-6)">
+    <circle cy="6" r="7" fill="#ffb064" opacity=".14"/>
+    <rect x="-2" y="-1" width="4" height="5" rx="1" fill="#091f1b"/>
+    <ellipse cy="6" rx="3" ry="4" fill="#ffb064"/>
+    <ellipse cx="-1" cy="5" rx=".7" ry="1.4" fill="#fffad5"/>
+  </g>
+  <g transform="translate(144 4) rotate(-12)">
+    <circle cy="6" r="7" fill="#8cd9ff" opacity=".14"/>
+    <rect x="-2" y="-1" width="4" height="5" rx="1" fill="#091f1b"/>
+    <ellipse cy="6" rx="3" ry="4" fill="#8cd9ff"/>
+    <ellipse cx="-1" cy="5" rx=".7" ry="1.4" fill="#fffad5"/>
+  </g>
+</svg>

@@ -29,6 +29,7 @@ export function HolidayBanner() {
   return (
     <aside
       className="holiday-banner"
+      data-icon={icon}
       style={{ backgroundImage: `radial-gradient(ellipse at center, ${highlight}, ${background})` }}
     >
       {decoration}

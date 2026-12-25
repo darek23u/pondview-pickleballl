@@ -38,7 +38,7 @@
     padding: 20px 4vw;
   }
   .holiday-banner::before {
-    display: none;
+    top: 3px;
   }
   .holiday-banner img {
     width: clamp(32px, 10vw, 52px);
@@ -65,6 +65,26 @@
   }
   .holiday-banner .short-greeting span {
     display: inline;
+  }
+}
+.holiday-banner[data-icon="santa"] {
+  padding-top: 27px;
+}
+.holiday-banner[data-icon="santa"]::before {
+  inset: auto 0 3px;
+  height: 12px;
+}
+.holiday-banner[data-icon="santa"]::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22px;
+  background: url('/holidays/christmas-lights.svg') top center repeat-x;
+  pointer-events: none;
+}
+@media (min-width: 701px) {
+  .holiday-banner[data-icon="santa"] {
+    padding-bottom: 17px;
   }
 }
 @media print {
