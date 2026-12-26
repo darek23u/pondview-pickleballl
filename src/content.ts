@@ -1,20 +1,20 @@
 // Daily hours and prices shown on Play and in the facility FAQ.
-export const courtHours = 'Monday–Sunday · 6 AM–10 PM';
+export const courtHours = 'Monday–Sunday · 6 AM–11 PM';
 export const courtRates = {
   rentals: {
     text: 'Rates per court',
     rows: [
       ['6 AM–12 noon', '₱300'],
-      ['12 noon–10 PM', '₱500 / hr'],
+      ['12 noon–11 PM', '₱500 / hr'],
     ],
-    promo: '3-hour promo: ₱1,200 between noon and 10 PM.',
+    promo: '3-hour promo: ₱1,200 between noon and 11 PM.',
   },
   openPlay: {
     text: 'Share the court with other players.',
     rows: [
       ['6 AM–12 noon', '₱100 / hr'],
       ['12 noon–6 PM', '₱120 / hr'],
-      ['6 PM–10 PM', '₱150 / hr'],
+      ['6 PM–11 PM', '₱150 / hr'],
     ],
   },
   coaching: {
