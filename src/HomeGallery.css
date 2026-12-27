@@ -1,0 +1,35 @@
+.home-banner.wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  touch-action: pan-y pinch-zoom;
+}
+
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.gallery-controls button:is(:hover, :focus-visible) {
+  background: var(--gold);
+  color: #101610;
+}

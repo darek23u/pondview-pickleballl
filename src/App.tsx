@@ -1,3 +1,4 @@
+import { HomeGallery } from './HomeGallery';
 import { HolidayBanner } from './holidays/HolidayBanner';
 import { useEffect } from 'react';
 import { ShowerHead, Toilet, CircleDot, ArrowUpRight } from 'lucide-react';
@@ -110,15 +111,7 @@ function Home() {
           </a>
         </div>
       </section>
-      <figure className="home-banner wrap">
-        <Photo
-          src="/images/home-courtside.webp"
-          width={1989}
-          height={790}
-          alt="Blue pickleball court with shaded seating and palm trees beyond the net at Pondview"
-          loading="lazy"
-        />
-      </figure>
+      <HomeGallery />
     </>
   );
 }
