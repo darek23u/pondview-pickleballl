@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import './HomeGallery.css';
 
 const photos = [
@@ -12,12 +12,33 @@ const photos = [
 
 export function HomeGallery() {
   const [index, setIndex] = useState(0);
-  const start = useRef<Touch | null>(null);
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [visible, setVisible] = useState(false);
+  const gallery = useRef<HTMLElement>(null);
+  const start = useRef<{ clientX: number; clientY: number } | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.intersectionRatio >= 0.25);
+    }, { threshold: 0.25 });
+    if (gallery.current) observer.observe(gallery.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !visible) return;
+    const next = (index + 1) % photos.length;
+    const preload = new Image();
+    preload.src = '/images/' + photos[next][0] + '.webp';
+    const timer = window.setTimeout(() => setIndex(next), 5000);
+    return () => window.clearTimeout(timer);
+  }, [index, paused, visible]);
+
   const move = (step: number) => setIndex(i => (i + step + photos.length) % photos.length);
   const [file, alt] = photos[index];
 
   return (
-    <section className="home-banner wrap" aria-label="Pondview photo gallery"
+    <section ref={gallery} className="home-banner wrap" aria-label="Pondview photo gallery"
       aria-roledescription="carousel"
       onKeyDown={e => {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -25,7 +46,7 @@ export function HomeGallery() {
           move(e.key === 'ArrowLeft' ? -1 : 1);
         }
       }}>
-      <img src={'/images/' + file + '.webp'} alt={alt} loading="lazy"
+      <img key={file} src={'/images/' + file + '.webp'} alt={alt} loading="lazy"
         onTouchStart={e => { start.current = e.touches.length === 1 ? e.touches[0] : null; }}
         onTouchCancel={() => { start.current = null; }}
         onTouchEnd={e => {
@@ -38,10 +59,15 @@ export function HomeGallery() {
         }}
       />
       <div className="gallery-controls">
+        <button type="button" className="gallery-toggle"
+          aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+          onClick={() => setPaused(value => !value)}>
+          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        </button>
         <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>
           <ChevronLeft aria-hidden="true" />
         </button>
-        <span aria-live="polite" aria-atomic="true">{index + 1} / {photos.length}</span>
+        <span aria-live={paused ? "polite" : "off"} aria-atomic="true">{index + 1} / {photos.length}</span>
         <button type="button" aria-label="Next photo" onClick={() => move(1)}>
           <ChevronRight aria-hidden="true" />
         </button>
