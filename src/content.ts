@@ -10,11 +10,13 @@ export const courtRates = {
     promo: '3-hour promo: ₱1,200 between noon and 11 PM.',
   },
   openPlay: {
-    text: 'Share the court with other players.',
+    text: 'Per person, per session',
     rows: [
-      ['6 AM–12 noon', '₱100 / hr'],
-      ['12 noon–6 PM', '₱120 / hr'],
-      ['6 PM–11 PM', '₱150 / hr'],
+      ['6 AM–9 AM', '₱100'],
+      ['9 AM–12 noon', '₱100'],
+      ['12 noon–3 PM', '₱120'],
+      ['3 PM–6 PM', '₱120'],
+      ['6 PM–11 PM', '₱190'],
     ],
   },
   coaching: {
