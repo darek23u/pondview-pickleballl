@@ -22,7 +22,7 @@ export const courtRates = {
   coaching: {
     text: 'Hourly rates are for the whole group, up to 4 students.',
     rows: [
-      ['Private (1-on-1)', '₱1,000 / hr'],
+      ['Private (1-on-1)', '₱800 / hr'],
       ['2 students', '₱500 / hr'],
       ['3 students', '₱850 / hr'],
       ['4 students', '₱1,000 / hr'],
