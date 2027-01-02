@@ -139,7 +139,7 @@ function Coach() {
           <p>
             Byron John Abuiza started playing table tennis in elementary school, and continued
             competing through college, where he earned a UAAP silver medal. Today, he brings that
-            competitive foundation to pickleball coaching.
+            competitive foundation to pickleball coaching. DUPR Rating 4.1
           </p>
           <p>
             At Pondview, Byron pairs his experience in timing, spin, and quick reactions with his
